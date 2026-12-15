@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-19T09:38:37+00:00",
+  "generatedAt": "2026-12-15T12:00:00+00:00",
   "title": "Design System: Das Rickmersche Portfolio",
   "extensions": {
     "colorMeta": {
@@ -254,6 +254,11 @@
         "purpose": "Geöffnetes Mobilmenü."
       },
       {
+        "name": "switch-menu",
+        "value": "0 0 0 1px #E6ECF4, 0 22px 44px -22px rgba(14,23,38,.55)",
+        "purpose": "Geöffnetes Auswahlfeld des Portfolio-Umschalters in der Kopfleiste."
+      },
+      {
         "name": "tooltip",
         "value": "0 14px 34px -16px rgba(0,0,0,.55)",
         "purpose": "Länderinfo an der Karte."
@@ -382,9 +387,17 @@
       "name": "Kopfleiste",
       "kind": "nav",
       "refersTo": "nav-link-current",
-      "description": "Wortmarke, Kapitel als Textpillen, aktuelle Stelle auf kühler Fläche.",
+      "description": "Seitentitel als Portfolio-Umschalter, Kapitel als Textpillen, aktuelle Stelle auf kühler Fläche.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\">Das Rickmersche Portfolio</a><a href=\"#\">Leitgedanke</a><a href=\"#\" aria-current=\"location\">Weltkarte</a><a href=\"#\">Bausteine</a></nav>",
       "css": ".ds-nav{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;display:flex;align-items:center;gap:4px;min-height:76px;padding:0 24px;background:#fff}.ds-nav a{color:#0E1726;text-decoration:none;font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;transition:background-color 180ms ease}.ds-nav a:hover{background:#F2F5F9}.ds-nav a[aria-current]{background:#F2F5F9;color:#1458D6}.ds-nav .ds-mark{font-size:18px;font-weight:600;margin-right:auto;padding:0}.ds-nav a:focus-visible{outline:2px solid #1458D6;outline-offset:3px}"
+    },
+    {
+      "name": "Portfolio-Umschalter",
+      "kind": "nav",
+      "refersTo": "nav-link-current",
+      "description": "Seitentitel als Pille mit Winkel (details/summary). Klappt ein Auswahlfeld zwischen Original und Altersvorsorgedepot auf; die aktuelle Seite steht auf kühler Fläche in Blau.",
+      "html": "<details class=\"ds-switch\" open><summary>Das Rickmersche Portfolio<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2.5 4.5 6 8l3.5-3.5\"/></svg></summary><ul><li><a href=\"#\" aria-current=\"page\"><b>Rickmersches Portfolio</b><span>Das Original: 16 Positionen mit Gold</span></a></li><li><a href=\"#\"><b>Rickmersches Altersvorsorgedepot</b><span>Variante: 14 thesaurierende ETFs</span></a></li></ul></details>",
+      "css": ".ds-switch{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;position:relative;display:inline-block;padding:16px 24px 200px}.ds-switch summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:999px;background:#F2F5F9;font-size:17px;font-weight:600;color:#0E1726;cursor:pointer}.ds-switch summary::-webkit-details-marker{display:none}.ds-switch svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg)}.ds-switch ul{position:absolute;top:68px;left:24px;width:360px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:18px;box-shadow:0 0 0 1px #E6ECF4,0 22px 44px -22px rgba(14,23,38,.55)}.ds-switch a{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:12px;color:#0E1726;text-decoration:none}.ds-switch a:hover{background:#F2F5F9}.ds-switch a[aria-current]{background:#F2F5F9}.ds-switch a[aria-current] b{color:#1458D6}.ds-switch b{font-size:17px;font-weight:600}.ds-switch span{font-size:14px;color:#4A5568}.ds-switch summary:focus-visible,.ds-switch a:focus-visible{outline:2px solid #1458D6;outline-offset:3px}"
     },
     {
       "name": "Flächenpanel mit Regionsbalken",
