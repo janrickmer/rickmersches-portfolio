@@ -245,7 +245,7 @@ main>section{padding-block:var(--section)}
 .mark{font-weight:600;font-size:var(--t-body);letter-spacing:-.015em;color:var(--ink);white-space:nowrap}
 /* Titel als Umschalter zwischen den beiden Portfolios (details/summary: funktioniert auch ohne JavaScript) */
 .switch{position:relative;margin-right:auto;min-width:0}
-.switch>summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;margin-left:-14px;border-radius:999px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--t-hover) ease}
+.switch>summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;white-space:normal;line-height:1.25;margin-left:-14px;border-radius:999px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color var(--t-hover) ease}
 .switch>summary::-webkit-details-marker{display:none}
 .switch>summary::marker{content:""}
 @media (hover:hover) and (pointer:fine){.switch>summary:hover{background:var(--surface)}}
@@ -264,7 +264,11 @@ main>section{padding-block:var(--section)}
   @keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
 }
 @media (max-width:820px){.switch{flex:1 1 0}.topbar-in{column-gap:12px}}
-@media (max-width:560px){.switch>summary{white-space:normal;line-height:1.25;padding:6px 10px 6px 14px;gap:8px}}
+@media (max-width:820px){html:not(.js) .switch-menu{position:static;width:auto;max-width:380px;margin:8px 0 6px -14px}}
+@media (min-width:821px) and (max-width:900px){.topbar-in{column-gap:16px}.topbar .nav{gap:2px}.topbar .nav a{padding-inline:10px}}
+@media (min-width:1101px) and (max-width:1130px){.topbar .nav a{padding-inline:10px}}
+@media (max-width:560px){.switch>summary{padding:6px 10px 6px 14px;gap:8px}}
+@media (forced-colors:active){.switch-menu{border:1px solid CanvasText}.switch-menu a[aria-current="page"]{outline:2px solid Highlight;outline-offset:-2px}}
 @media (max-width:400px){.mark{font-size:1rem}}
 .nav{display:flex;gap:4px}
 .nav a{font-size:var(--t-small);font-weight:500;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;transition:background-color var(--t-hover) ease,color var(--t-hover) ease}
@@ -523,6 +527,10 @@ table.port{table-layout:fixed;font-size:var(--t-small)}
 .maturity .s-fm{background:var(--s-la)}
 @media (min-width:901px){.bars{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .diff-panel{margin-top:clamp(40px,5vw,64px)}
+@media (min-width:821px) and (max-width:900px){.switch>summary.mark{font-size:1rem}}
+@media (max-width:1160px){.topbar .btn{display:none}}
+.mat-bar .seg{min-width:4px}
+.reasons p+p{margin-top:1em}
 @media (min-width:1001px){.hero h1{font-size:calc(var(--t-display) * .85)}}
 .port tbody th.grp{font-size:var(--t-lead);font-weight:600;letter-spacing:-.012em;text-align:left;padding:34px 16px 12px}
 .port tbody td.grp-v{font-size:var(--t-lead);font-weight:600;text-align:right;padding:34px 16px 12px;font-variant-numeric:tabular-nums}
@@ -2506,8 +2514,9 @@ const REGIONS=(()=>{
         SDAX-ETF gar nicht: Der DAX trägt deshalb 3&nbsp;%, und die Nebenwerte kommen über den
         MSCI World Small Cap (3&nbsp;%)&nbsp;— weltweit statt nur aus Deutschland. Weil davon rund 60&nbsp;%
         auf US-Werte entfallen, steht der MSCI&nbsp;USA bei 29&nbsp;% statt 30&nbsp;%.</p>
-        <p>Gold entfällt: Die Variante kommt ohne Rohstoff-ETC aus, seine 3&nbsp;% sind anteilig auf die
-        ETFs verteilt. Neu ist 1&nbsp;% in Frontier-Märkten wie Vietnam, Argentinien und Rumänien. Und wo das
+        <p>Gold entfällt: Die Variante kommt ohne Rohstoff-ETC aus, seine 3&nbsp;% sind auf die Regionen
+        verteilt&nbsp;— USA, übrige Industrieländer sowie Schwellen- und Frontier-Märkte erhalten je rund
+        einen Prozentpunkt mehr. Neu ist 1&nbsp;% in Frontier-Märkten wie Vietnam, Argentinien und Rumänien. Und wo das
         Original ausschüttende Anteilsklassen nutzt, steht hier die thesaurierende.</p>
       </div>
     </div>
@@ -2519,7 +2528,7 @@ const REGIONS=(()=>{
   <div class="wrap grid why">
     <div class="why-head">
       <h2 id="h-vorteile">Warum diese Aufteilung</h2>
-      <p>Vier Gründe, die aus einem Welt-Sparplan ein steuerbares Regelwerk machen.</p>
+      <p>Fünf Gründe, die aus einem Welt-Sparplan ein steuerbares Regelwerk machen.</p>
       <div class="globes">
         <figure class="globe on" data-globe="a">
           <img src="assets/erde-nacht-atlantik.jpg" width="900" height="900" loading="lazy" decoding="async"
@@ -2540,7 +2549,7 @@ const REGIONS=(()=>{
         <p>Ein einzelner Welt-ETF gewichtet stur nach Marktkapitalisierung&nbsp;— die USA stellen dort
         rund zwei Drittel, ohne dass der Anleger eingreifen kann. Hier ist jede Region ein eigener
         Regler: die USA bewusst auf rund <strong>31&nbsp;%</strong> dosiert (29&nbsp;% MSCI&nbsp;USA und der
-        US-Anteil der Nebenwerte), die übrigen Industrieländer mit 36&nbsp;% dagegen gestellt,
+        US-Anteil der Nebenwerte), die übrigen Industrieländer zusammen mit rund 49&nbsp;% dagegen gestellt,
         Schwellenländer bis auf Länderebene (China, Indien, Malaysia) einzeln steuerbar.</p>
       </li>
       <li data-globe-on="b">
@@ -2563,6 +2572,17 @@ const REGIONS=(()=>{
         Kleinstsparraten ausführen, lässt sich die Struktur bereits mit geringen Monatsbeträgen
         vollständig abbilden und verlustfrei auf jede Sparsumme skalieren. Der Rechner am Ende
         dieser Seite rechnet es vor.</p>
+      </li>
+      <li data-globe-on="b">
+        <h3>Erträge, die sofort weiterarbeiten</h3>
+        <p>Alle vierzehn ETFs sind <strong>thesaurierend</strong>: Dividenden und Zinsen bleiben im Fonds
+        und werden dort sofort wieder angelegt&nbsp;— ohne Umweg über das Verrechnungskonto, ohne eigene
+        Kauforder und ohne Geld, das ungenutzt herumliegt. So arbeitet jeder Ertrag vom ersten Tag an mit,
+        und der Zinseszins entfaltet über Jahrzehnte seine volle Wirkung.</p>
+        <p>Steuerlich sind im Altersvorsorgedepot beide Varianten gleich: In der Ansparphase fallen weder
+        auf Ausschüttungen noch als Vorabpauschale Steuern an, versteuert wird erst die Auszahlung.
+        Gerade deshalb ist die Thesaurierung hier der beste Weg&nbsp;— der Ertrag fließt ohne Steuerabzug
+        und ohne jedes Zutun vollständig zurück in die Anlage.</p>
       </li>
     </ol>
   </div>
@@ -2641,8 +2661,8 @@ const REGIONS=(()=>{
     <p>Dieses Portfolio wird <strong>nicht rebalanciert</strong>. Regionen, die über Jahre stark
     laufen, wachsen im Depotbestand automatisch über ihre Sparplan-Quote hinaus&nbsp;— und genau das ist
     beabsichtigt: <strong>Gewinner werden nicht beschnitten.</strong> Wer die stärksten Positionen
-    regelmäßig zurückstutzt, unterbricht den Zinseszins dort, wo er am kräftigsten arbeitet, löst
-    vorzeitig Kapitalertragsteuer aus und produziert Transaktionskosten. Hier darf eine Region, die
+    regelmäßig zurückstutzt, unterbricht den Zinseszins dort, wo er am kräftigsten arbeitet, und
+    produziert Transaktionskosten. Hier darf eine Region, die
     sich verzehnfacht, ihr volles Gewicht behalten.</p>
     <p>Die Disziplin wirkt in beide Richtungen: <strong>Auch die Sparraten bleiben unverändert.</strong>
     Performt eine Region herausragend, wird ihre Rate <em>nicht</em> erhöht&nbsp;— es wird also nicht
@@ -2669,7 +2689,7 @@ const REGIONS=(()=>{
         <input type="radio" name="t-mode" id="mode-orig" value="orig" checked><label for="mode-orig">Rickmersche Gewichtung</label>
         <input type="radio" name="t-mode" id="mode-own" value="own"><label for="mode-own">Eigene Gewichtung</label>
       </div>
-      <h3 class="mode-title orig-only">Das Original auf Ihre Sparsumme übertragen</h3>
+      <h3 class="mode-title orig-only">Das Altersvorsorgedepot auf Ihre Sparsumme übertragen</h3>
       <h3 class="mode-title own-only">Eigene Gewichtung entwerfen</h3>
       <p class="mode-lede orig-only">Sie möchten exakt die Gewichtung des Rickmerschen Altersvorsorgedepots&nbsp;— nur mit Ihrer
       eigenen Sparsumme? Betrag eintragen, fertig: Die Tabelle zeigt für jede Position die monatliche
@@ -3109,7 +3129,7 @@ const mapApi=(function paintMap(){
   function closeSwitch(refocus){if(sw&&sw.open){sw.open=false;if(refocus)sw.querySelector("summary").focus();}}
   if(sw){
     sw.addEventListener("toggle",()=>{if(sw.open)close();});
-    document.addEventListener("click",ev=>{if(sw.open&&!sw.contains(ev.target))closeSwitch(false);});
+    document.addEventListener("click",ev=>{if(sw.open&&!sw.querySelector("summary").contains(ev.target)&&!sw.querySelector(".switch-menu").contains(ev.target))closeSwitch(false);});
     document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&sw.open)closeSwitch(true);});
     sw.addEventListener("focusout",ev=>{if(ev.relatedTarget&&!sw.contains(ev.relatedTarget))closeSwitch(false);});
   }
