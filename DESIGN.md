@@ -188,7 +188,7 @@ Eine kühle, nüchterne Palette: Papierweiß, ein Hauch Blaugrau als Fläche, ti
 **Character:** Eine einzige Familie, eingebettet und mit optischer Größe. Große Überschriften sind halbfett und eng gesetzt, der Fließtext ist ruhig und großzügig. Hierarchie entsteht über Größe und Gewicht, nie über eine zweite Schrift.
 
 ### Hierarchy
-- **Display** (600, clamp 2,6–5,5 rem, 1,0): Nur der Seitentitel im Einstieg, zweizeilig.
+- **Display** (600, clamp 2,6–5,5 rem, 1,0): Nur der Seitentitel im Einstieg, zweizeilig. Auf der Altersvorsorge-Seite steht er ab 1001 px bei 85 %, damit „Altersvorsorgedepot“ in eine Zeile passt; schmaler trennt ein weiches Trennzeichen zu „Altersvorsorge-/depot“.
 - **Headline** (600, clamp 1,875–2,75 rem, 1,08): Abschnittsüberschriften, höchstens zwei Zeilen, auf breiten Bildschirmen haftend in der linken Spalte.
 - **Title** (600, clamp 1,25–1,5 rem, 1,25): Unterüberschriften, Gruppenzeilen der Tabelle, Regionsnamen an der Karte. Als Lead-Text (500, 1,38) für Leitsätze.
 - **Body** (400, 1,125 rem, 1,6): Fließtext mit einem Satzspiegel von 52ch (rund 65–70 Zeichen je Zeile), Silbentrennung an, `text-wrap: pretty`.
@@ -216,6 +216,7 @@ Das System ist flach. Tiefe entsteht aus Flächenstufen (Papier → kühle Fläc
 ### Shadow Vocabulary
 - **Haftende Kopfleiste** (`box-shadow: 0 10px 28px -18px rgba(14,23,38,.45)`): Erst sichtbar, sobald gescrollt wird. Wird über die Deckkraft eingeblendet.
 - **Menüblatt** (`box-shadow: 0 18px 40px -20px rgba(14,23,38,.5)`): Nur das geöffnete Mobilmenü.
+- **Portfolio-Umschalter** (`box-shadow: 0 0 0 1px var(--surface-2), 0 22px 44px -22px rgba(14,23,38,.55)`): Nur das geöffnete Auswahlfeld unter dem Seitentitel in der Kopfleiste.
 - **Tooltip** (`box-shadow: 0 14px 34px -16px rgba(0,0,0,.55)`): Die schwebende Länderinfo an der Karte.
 - **Haftende Summenzeile** (`box-shadow: 0 -12px 18px -14px rgba(14,23,38,.35)`): Nur im Rechner, Modus „Eigene Gewichtung“.
 
@@ -253,7 +254,9 @@ Klar, rund und satt, mit einem kleinen Nachgeben beim Drücken.
 - **Error / Disabled:** Bei unlesbarer Eingabe färbt sich der Rand in Warnrot, darunter steht ein kurzer Satz in Warnrot (`aria-invalid`, `aria-describedby`). Deaktivierte Schaltflächen haben 45 % Deckkraft.
 
 ### Navigation
-- **Style:** Haftende Kopfleiste auf Papier: Wortmarke links, fünf Kapitel als Textpillen, rechts die blaue Handlung. Das aktuelle Kapitel bekommt eine kühle Fläche mit blauer Schrift (`aria-current`). Unter 820 px gibt es die Schaltfläche „Menü“ mit einem überlagernden Blatt, das bei Escape und bei Klick daneben schließt.
+- **Style:** Haftende Kopfleiste auf Papier: links der Seitentitel als Portfolio-Umschalter, dann die Kapitel als Textpillen (fünf im Original, vier im Altersvorsorgedepot ohne Gold-Kapitel), rechts die blaue Handlung. Das aktuelle Kapitel bekommt eine kühle Fläche mit blauer Schrift (`aria-current`). Unter 820 px gibt es die Schaltfläche „Menü“ mit einem überlagernden Blatt, das bei Escape und bei Klick daneben schließt.
+- **Portfolio-Umschalter:** Der Seitentitel ist eine Pille mit Winkel (`details`/`summary`, funktioniert ohne JavaScript). Beim Antippen klappt ein Auswahlfeld mit zwei Einträgen auf: „Rickmersches Portfolio“ (`index.html`) und „Rickmersches Altersvorsorgedepot“ (`altersvorsorge.html`), je mit einer grauen Zeile darunter. Die aktuelle Seite steht auf kühler Fläche in Blau (`aria-current="page"`). Es schließt bei Escape (Fokus zurück auf den Titel), bei Klick daneben, beim Verlassen per Tab und wenn das Menüblatt öffnet; umgekehrt schließt es das Menüblatt. Unter 820 px nimmt der Titel den freien Platz neben „Menü“ ein und bricht bei Bedarf zweizeilig um. Darüber bleibt er einzeilig: Zwischen 821 und 900 px sowie 1101 und 1130 px rücken die Kapitelpillen enger zusammen, im Altersvorsorgedepot erscheint die blaue Handlung erst ab 1161 px. Im Kontrastmodus bekommt das Auswahlfeld einen Rand und die aktuelle Seite einen Highlight-Rahmen; ohne JavaScript schiebt das geöffnete Feld auf dem Handy die Kapitelzeile nach unten, statt sie zu verdecken.
+- **Zwei Seiten, ein System:** Das Altersvorsorgedepot übernimmt Raster, Farben, Bildwelt und Bausteine des Originals. Abweichungen: kein Gold-Kapitel und keine Goldreihe, eine zusätzliche TER-Spalte mit gewichtetem Durchschnitt in der Summenzeile, und die Marktreife zeigt eine dritte Stufe „Frontier-Märkte“ in der Reihe Lateinamerika (series-la).
 
 ### Anteilsbalken (Signature)
 Die Sprache aller Diagramme: ein gerundeter Balken auf grauer Spur oder freistehend, immer mit Wert in tabellarischen Ziffern daneben. Es gibt den gestapelten Regionsbalken im Einstieg, die Spaltenbalken der Weltregionen, den Marktreife-Balken, die Spuren in Tabelle und Länderliste und die Choroplethen-Karte mit vierstufiger Legende. Alle Längen sind maßstabsgetreu.

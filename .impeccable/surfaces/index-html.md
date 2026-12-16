@@ -2,7 +2,7 @@
 version: 1
 slug: "index-html"
 primary_target: "index.html"
-related_targets: ["impressum.html"]
+related_targets: ["impressum.html", "altersvorsorge.html"]
 ---
 
 # Surface brief: index.html (Das Rickmersche Portfolio)
@@ -14,6 +14,9 @@ Constraints: facts, numbers, ISINs, notes and body copy stay verbatim; headings 
 No third-party requests; fonts embedded; pictures and the one video self-hosted and credited.
 Legacy anchors `#tool1` / `#tool2` keep working. Light + dark, print, reduced motion, forced colours.
 Memorable moment: the visitor's own monthly amount, split live across regions, the map and the 16 positions.
+Second page: `altersvorsorge.html` (Das Rickmersche Altersvorsorgedepot) reuses this world one to one:
+same sections minus the gold chapter, 14 accumulating Xtrackers ETFs, an extra TER column. The page title in
+the top bar is a `details` switcher between both pages.
 Unresolved: none.
 
 ## Direction contract
