@@ -16,7 +16,7 @@ das Gelesene mit dem Sparplan-Angebot ihres eigenen Brokers.
 ## Product Purpose
 
 Die Seite dokumentiert das Rickmersche Portfolio: einen global diversifizierten ETF-Sparplan aus
-sechzehn Positionen mit bewusst gesteuerter Länder- und Regionenallokation, deutschen Anbietern und
+39 Positionen (38 ETFs und ein Gold-ETC) mit bewusst gesteuerter Länder- und Regionenallokation, deutschen Anbietern und
 physischem Gold, festgeschrieben als dauerhaftes Regelwerk. Erfolg heißt: Wer die Seite verlässt, hat
 **die Idee verstanden** (Regionen gezielt steuern statt einen einzelnen Welt-Index der
 Marktkapitalisierung zu überlassen; deutscher Anker bei den Emittenten; Gold ohne Länderbezug; kein
@@ -26,8 +26,9 @@ Sparsumme zu übertragen; er folgt dem Verstehen und ersetzt es nicht.
 ## Positioning
 
 Anders als ein einzelner Welt-ETF wird die Länderallokation nicht der Marktkapitalisierung überlassen:
-USA bewusst auf 30 % dosiert, World ex USA mit 36 % dagegengestellt, Schwellenländer in Regionalblöcke
-und Einzelländer zerlegt. Vierzehn der sechzehn Bausteine stammen von Xtrackers (DWS, Frankfurt), das
+USA bewusst auf 30 % dosiert, die übrigen Industrieländer mit 45 % dagegengestellt, Schwellen- und
+Frontier-Märkte über einen breiten ETF, Regionalblöcke und Einzelländer abgebildet. Wo möglich, werden
+ausschüttende Anteilsklassen genutzt. Alle 38 ETFs stammen von Xtrackers (DWS, Frankfurt), das
 Gold (EUWAX Gold II) wird in Deutschland verwahrt. Keine Umschichtung, keine Ratenanpassung: nur die
 Märkte verschieben die Gewichte.
 
@@ -37,7 +38,7 @@ Märkte verschieben die Gewichte.
   GitHub Pages unter `rickmersches-portfolio.janrickmer.de`.
 - Ansprache der Besucher in der Sie-Form.
 - Typischer Ablauf: Leitgedanke lesen → sehen, wohin das Geld weltweit fließt (Karte, Länderliste,
-  Allokation) → die sechzehn Bausteine und ihre Begründung prüfen → Gold und Rebalancing-Regel
+  Allokation) → die 39 Bausteine und ihre Begründung prüfen → Gold und Rebalancing-Regel
   verstehen → im Rechner die eigene Sparsumme (oder eigene Gewichtung) in Raten je Position umrechnen
   und beim eigenen Broker anlegen.
 - Alte Sprungmarken `#tool1` (eigene Gewichtung) und `#tool2` (Original) sind im Umlauf und müssen
@@ -49,7 +50,7 @@ Märkte verschieben die Gewichte.
   Länderliste, Allokation nach Weltregionen und Marktreife, gruppierte Positionstabelle, Rechner mit
   zwei Modi (Rickmersche / eigene Gewichtung; centgenau und ganze Euro per Largest-Remainder-Verfahren).
 - Alle Zahlen werden im Skript aus einem Datenmodell abgeleitet (Sparraten je ETF, genäherte
-  Index-Ländergewichte, Stand Juni 2026). Fakten, Zahlen, ISINs, Produktangaben und Hinweise sind fix;
+  Index-Ländergewichte und ungefähre Zahl der Werte je Position, Stand Dezember 2026). Fakten, Zahlen, ISINs, Produktangaben und Hinweise sind fix;
   Überschriften und Bezeichnungen dürfen für die Gestaltung umformuliert werden.
 - Datenschutzversprechen laut Impressum: keine Cookies, keine Analyse, keine Werbung, keine
   Verbindungen zu anderen Anbietern; Schriften und alle Medien werden selbst ausgeliefert, Eingaben
@@ -72,8 +73,8 @@ Märkte verschieben die Gewichte.
 
 ## Evidence on Hand
 
-- Datenmodell der sechzehn Positionen mit Sparraten, ISINs, Emittenten und genäherten
-  Index-Ländergewichten (im Skript von `index.html`).
+- Datenmodell der 39 Positionen mit Sparraten, ISINs, Emittenten, ungefährer Zahl der Werte und
+  genäherten Index-Ländergewichten (im Skript von `index.html`).
 - Weltkarten-SVG mit Ländergrenzen (in `index.html`).
 - Keine eigenen Fotos, keine Wertentwicklungsdaten, keine Testimonials, keine Presse. Renditen,
   Kursverläufe, Nutzerzahlen oder Empfehlungen Dritter dürfen nicht erfunden werden.

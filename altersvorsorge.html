@@ -540,6 +540,7 @@ table.port{table-layout:fixed;font-size:var(--t-small)}
 .port .nm{font-size:var(--t-body);font-weight:500;line-height:1.35}
 .port .isin{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 .port .ctry{color:var(--muted)}
+.port .ctry .cnt{display:block;margin-top:3px;font-variant-numeric:tabular-nums}
 .port .share{text-align:right}
 .sharecell{display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:12px}
 .sharecell .trk{height:8px;background:var(--track);border-radius:99px;overflow:hidden}
@@ -856,7 +857,7 @@ footer :focus-visible{outline-color:var(--navy-ink)}
     <details class="switch" id="switch">
       <summary class="mark">Das Rickmersche Altersvorsorgedepot<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
       <ul class="switch-menu" aria-label="Portfolio wählen">
-        <li><a href="./"><b>Rickmersches Portfolio</b><span>Das Original: 16 Positionen mit Gold</span></a></li>
+        <li><a href="./"><b>Rickmersches Portfolio</b><span>Das Original: 39 Positionen mit Gold</span></a></li>
         <li><a href="altersvorsorge.html" aria-current="page"><b>Rickmersches Altersvorsorgedepot</b><span>Variante: 14 thesaurierende ETFs</span></a></li>
       </ul>
     </details>
@@ -920,42 +921,43 @@ footer :focus-visible{outline-color:var(--navy-ink)}
    (physisch nachbildende ETFs: Bestandslisten von Xtrackers; Swap-ETFs:
    Indexzusammensetzung laut Xtrackers; abgerufen am 15.12.2026;
    auf zwei Nachkommastellen gerundet, je ETF auf 100 normiert)
+   n = ungefähre Zahl der Werte je Position (Fondsbestand bzw. Indexgröße, gerundet)
    ════════════════════════════════════════════════════════════ */
 const ETFS=[
- {key:"usa",   name:"Xtrackers MSCI USA UCITS ETF 1C", short:"MSCI USA", isin:"IE00BJ0KDR00", rate:29, ter:0.03, grp:"DM",
+ {key:"usa",   name:"Xtrackers MSCI USA UCITS ETF 1C", short:"MSCI USA", isin:"IE00BJ0KDR00", rate:29, ter:0.03, grp:"DM", n:540,
   region:"USA", de:true, countries:{us:100}},
- {key:"wexus", name:"Xtrackers MSCI World ex USA UCITS ETF 1C", short:"MSCI World ex USA", isin:"IE0006WW1TQ4", rate:36, ter:0.15, grp:"DM",
+ {key:"wexus", name:"Xtrackers MSCI World ex USA UCITS ETF 1C", short:"MSCI World ex USA", isin:"IE0006WW1TQ4", rate:36, ter:0.15, grp:"DM", n:740,
   region:"Japan, Kanada, GB, Schweiz, Frankreich (+ 17 weitere) — Industrieländer ohne USA", de:true,
   countries:{jp:20.59,ca:12.59,gb:11.29,ch:8.93,fr:8.31,de:7.59,au:6.24,nl:6.07,es:3.25,se:3.1,it:2.83,hk:1.68,dk:1.52,sg:1.51,il:1.02,fi:0.96,be:0.81,no:0.57,ie:0.49,at:0.31,nz:0.17,pt:0.17}},
- {key:"stoxx", name:"Xtrackers Stoxx Europe 600 UCITS ETF 1C", short:"Stoxx Europe 600", isin:"LU0328475792", rate:8, ter:0.20, terNote:true, grp:"DM",
+ {key:"stoxx", name:"Xtrackers Stoxx Europe 600 UCITS ETF 1C", short:"Stoxx Europe 600", isin:"LU0328475792", rate:8, ter:0.20, terNote:true, grp:"DM", n:600,
   region:"GB, Schweiz, Frankreich, Deutschland, Niederlande (+ 13 weitere) — Industrieländer Europa", de:true,
   countries:{gb:21.52,ch:14.98,fr:14.58,de:12.88,nl:9.86,es:5.61,it:5.11,se:4.81,dk:2.74,fi:1.81,be:1.56,no:1.2,pl:0.94,ie:0.74,at:0.57,gr:0.46,lu:0.35,pt:0.28}},
- {key:"small", name:"Xtrackers MSCI World Small Cap UCITS ETF 1C", short:"MSCI World Small Cap", isin:"IE000F354Q61", rate:3, ter:0.25, grp:"DM",
+ {key:"small", name:"Xtrackers MSCI World Small Cap UCITS ETF 1C", short:"MSCI World Small Cap", isin:"IE000F354Q61", rate:3, ter:0.25, grp:"DM", n:3400,
   region:"USA, Japan, GB, Kanada, Australien (+ 18 weitere) — Nebenwerte der Industrieländer", de:true,
   countries:{us:61.5,jp:12.63,gb:4.53,ca:4.06,au:3.42,se:1.8,ch:1.53,il:1.49,de:1.32,fr:1.26,it:0.86,sg:0.8,no:0.76,dk:0.68,nl:0.65,hk:0.52,be:0.51,es:0.49,fi:0.38,at:0.33,ie:0.23,nz:0.18,pt:0.06}},
- {key:"dax",   name:"Xtrackers DAX UCITS ETF 1C", short:"DAX", isin:"LU0274211480", rate:3, ter:0.09, grp:"DM",
+ {key:"dax",   name:"Xtrackers DAX UCITS ETF 1C", short:"DAX", isin:"LU0274211480", rate:3, ter:0.09, grp:"DM", n:40,
   region:"Deutschland", de:true, countries:{de:100}},
- {key:"japan", name:"Xtrackers MSCI Japan UCITS ETF 1C", short:"MSCI Japan", isin:"LU0274209740", rate:1, ter:0.12, grp:"DM",
+ {key:"japan", name:"Xtrackers MSCI Japan UCITS ETF 1C", short:"MSCI Japan", isin:"LU0274209740", rate:1, ter:0.12, grp:"DM", n:170,
   region:"Japan", de:true, countries:{jp:100}},
- {key:"latam", name:"Xtrackers MSCI EM Latin America Swap UCITS ETF 1C", short:"EM Latin America Swap", isin:"LU0292108619", rate:5, ter:0.40, grp:"EM",
+ {key:"latam", name:"Xtrackers MSCI EM Latin America Swap UCITS ETF 1C", short:"EM Latin America Swap", isin:"LU0292108619", rate:5, ter:0.40, grp:"EM", n:80,
   region:"Brasilien, Mexiko, Chile (+ Peru, Kolumbien) — Schwellenländer Lateinamerika", de:true,
   countries:{br:60.58,mx:24.2,cl:6.5,pe:6.21,co:2.51}},
- {key:"gcc",   name:"Xtrackers MSCI GCC Select Swap UCITS ETF 1C", short:"MSCI GCC Select Swap", isin:"IE00BQXKVQ19", rate:3, ter:0.65, grp:"EM",
+ {key:"gcc",   name:"Xtrackers MSCI GCC Select Swap UCITS ETF 1C", short:"MSCI GCC Select Swap", isin:"IE00BQXKVQ19", rate:3, ter:0.65, grp:"EM", n:75,
   region:"Saudi-Arabien, VAE, Kuwait, Katar (+ Oman, Bahrain) — Golf-Kooperationsrat", de:true,
   countries:{sa:55.92,ae:23.36,kw:10.3,qa:8.17,om:1.74,bh:0.51}},
- {key:"emea",  name:"Xtrackers MSCI EM Europe, Middle East & Africa ESG Swap UCITS ETF 1C", short:"EM EMEA Swap", isin:"LU0292109005", rate:3, ter:0.65, grp:"EM",
+ {key:"emea",  name:"Xtrackers MSCI EM Europe, Middle East & Africa ESG Swap UCITS ETF 1C", short:"EM EMEA Swap", isin:"LU0292109005", rate:3, ter:0.65, grp:"EM", n:40,
   region:"Südafrika, Saudi-Arabien, VAE (+ Polen, Griechenland u. a.) — Schwellenländer Europa / Naher Osten / Afrika", de:true,
   countries:{za:45.24,sa:19.51,ae:13.49,pl:10.12,gr:4.32,qa:3.91,eg:1.19,cz:1.18,hu:1.05}},
- {key:"emxc",  name:"Xtrackers MSCI Emerging Markets ex China UCITS ETF 1C", short:"EM ex China", isin:"IE00BM67HJ62", rate:3, ter:0.16, grp:"EM",
+ {key:"emxc",  name:"Xtrackers MSCI Emerging Markets ex China UCITS ETF 1C", short:"EM ex China", isin:"IE00BM67HJ62", rate:3, ter:0.16, grp:"EM", n:650,
   region:"Taiwan, Südkorea, Indien (+ 20 weitere) — Schwellenländer ohne China", de:true,
   countries:{tw:32.23,kr:23.44,in:18.5,br:4.8,za:3.92,sa:3.25,mx:2.38,ae:2.17,pl:1.53,th:1.24,my:1.18,kw:0.78,gr:0.77,qa:0.69,cl:0.57,id:0.57,hu:0.44,tr:0.44,pe:0.33,ph:0.33,co:0.21,cz:0.15,eg:0.09}},
- {key:"china", name:"Xtrackers MSCI China UCITS ETF 1C", short:"MSCI China", isin:"LU0514695690", rate:2, ter:0.65, grp:"EM",
+ {key:"china", name:"Xtrackers MSCI China UCITS ETF 1C", short:"MSCI China", isin:"LU0514695690", rate:2, ter:0.65, grp:"EM", n:590,
   region:"China", de:true, countries:{cn:100}},
- {key:"india", name:"Xtrackers MSCI India Swap UCITS ETF 1C", short:"MSCI India Swap", isin:"LU0514695187", rate:2, ter:0.19, grp:"EM",
+ {key:"india", name:"Xtrackers MSCI India Swap UCITS ETF 1C", short:"MSCI India Swap", isin:"LU0514695187", rate:2, ter:0.19, grp:"EM", n:165,
   region:"Indien", de:true, countries:{in:100}},
- {key:"malay", name:"Xtrackers MSCI Malaysia UCITS ETF 1C", short:"MSCI Malaysia", isin:"LU0514694370", rate:1, ter:0.50, grp:"EM",
+ {key:"malay", name:"Xtrackers MSCI Malaysia UCITS ETF 1C", short:"MSCI Malaysia", isin:"LU0514694370", rate:1, ter:0.50, grp:"EM", n:25,
   region:"Malaysia", de:true, countries:{my:100}},
- {key:"front", name:"Xtrackers S&P Select Frontier Swap UCITS ETF 1C", short:"S&P Select Frontier Swap", isin:"LU0328476410", rate:1, ter:0.95, grp:"FM",
+ {key:"front", name:"Xtrackers S&P Select Frontier Swap UCITS ETF 1C", short:"S&P Select Frontier Swap", isin:"LU0328476410", rate:1, ter:0.95, grp:"FM", n:40,
   region:"Vietnam, Argentinien, Rumänien, Oman (+ 7 weitere) — Frontier-Märkte", de:true,
   countries:{vn:22.92,ar:22.31,ro:10.11,om:9.66,kz:9.24,ge:8.35,ma:7.92,pa:3.98,is:2.97,bh:1.43,pk:1.13}}
 ];
@@ -2482,15 +2484,15 @@ const REGIONS=(()=>{
     <div class="grid sec-head">
       <h2 id="h-bausteine">Vierzehn Positionen, ein Regelwerk</h2>
       <p class="sec-body prose">Vierzehn thesaurierende ETFs von Xtrackers, jeden Monat in unverändertem Verhältnis
-      bespart. Die Spalten rechts zeigen die laufenden Kosten (TER) und den Anteil jeder Position an der
-      monatlichen Sparrate.</p>
+      bespart. Unter den abgedeckten Ländern steht, wie viele Werte jede Position ungefähr enthält; die Spalten
+      rechts zeigen die laufenden Kosten (TER) und den Anteil jeder Position an der monatlichen Sparrate.</p>
     </div>
     <div class="tablewrap">
       <table class="port" id="porttable">
         <caption class="sr-only">Die vierzehn Positionen des Sparplans, gruppiert nach Industrieländern, Schwellenländern und Frontier-Märkten</caption>
         <colgroup><col class="c-name"><col class="c-reg"><col class="c-isin"><col class="c-ter"><col class="c-share"></colgroup>
         <thead>
-          <tr><th scope="col">Position</th><th scope="col">Abgedeckte Länder / Region</th><th scope="col">ISIN</th><th scope="col" class="ter-h">TER</th><th scope="col" style="text-align:right">Anteil an der Sparrate</th></tr>
+          <tr><th scope="col">Position</th><th scope="col">Abgedeckte Länder / Region, Zahl der Werte</th><th scope="col">ISIN</th><th scope="col" class="ter-h">TER</th><th scope="col" style="text-align:right">Anteil an der Sparrate</th></tr>
         </thead>
         <tfoot><tr><td colspan="3">Summe</td><td class="num ter-sum" id="ter-sum"></td><td class="num">100&nbsp;%</td></tr></tfoot>
       </table>
@@ -2499,6 +2501,10 @@ const REGIONS=(()=>{
     nach Sparrate gewichtete Durchschnitt. *&nbsp;Beim Stoxx Europe&nbsp;600 widersprechen sich die Angaben des
     Anbieters: Produktseite und Factsheet nennen 0,20&nbsp;%, das Basisinformationsblatt vom 1.&nbsp;Dezember&nbsp;2026
     nennt 0,07&nbsp;%. Angezeigt ist der höhere Wert.</p>
+    <p class="method">Zahl der Werte: Je Position ist gerundet angegeben, wie viele Aktien der Fonds hält
+    bzw. sein Index enthält (Angaben von Xtrackers, Stand Dezember&nbsp;2026); bei den fünf Swap-ETFs sind es
+    die Werte des Index, den der Fonds synthetisch nachbildet. Die Zahlen lassen sich nicht addieren, weil
+    viele Aktien in mehreren ETFs stecken.</p>
     <p class="method">Einzelwerte: Zusammen halten die ETFs über 5.800 verschiedene Aktien. Gezählt ist nur,
     was die physisch nachbildenden ETFs laut den Bestandslisten von Xtrackers tatsächlich halten
     (abgerufen am 15.&nbsp;Dezember&nbsp;2026). Aktien, die in mehreren ETFs stecken, zählen einmal, ebenso
@@ -2508,16 +2514,18 @@ const REGIONS=(()=>{
     <div class="grid">
       <div class="note-panel diff-panel" role="note" aria-labelledby="diff-title">
         <h3 id="diff-title">Was anders ist als im Original</h3>
-        <p>Im Altersvorsorgedepot sind nur Fonds bis Risikoklasse&nbsp;5 zugelassen. Der Korea-ETF
-        (Risikoklasse&nbsp;6) entfällt; Südkorea bleibt über den EM&nbsp;ex&nbsp;China enthalten, der dafür
-        3&nbsp;% statt 2&nbsp;% erhält. Einen MDAX-ETF gibt es von Xtrackers nur ausschüttend, einen
-        SDAX-ETF gar nicht: Der DAX trägt deshalb 3&nbsp;%, und die Nebenwerte kommen über den
-        MSCI World Small Cap (3&nbsp;%)&nbsp;— weltweit statt nur aus Deutschland. Weil davon rund 60&nbsp;%
-        auf US-Werte entfallen, steht der MSCI&nbsp;USA bei 29&nbsp;% statt 30&nbsp;%.</p>
-        <p>Gold entfällt: Die Variante kommt ohne Rohstoff-ETC aus, seine 3&nbsp;% sind auf die Regionen
-        verteilt&nbsp;— USA, übrige Industrieländer sowie Schwellen- und Frontier-Märkte erhalten je rund
-        einen Prozentpunkt mehr. Neu ist 1&nbsp;% in Frontier-Märkten wie Vietnam, Argentinien und Rumänien. Und wo das
-        Original ausschüttende Anteilsklassen nutzt, steht hier die thesaurierende.</p>
+        <p>Das Original verteilt die Sparrate auf 38&nbsp;ETFs und einen Gold-ETC. Die Variante kommt mit
+        vierzehn ETFs und ohne Gold aus; dessen 3&nbsp;% sind auf die Aktien-ETFs verteilt. Sie verzichtet
+        auf die meisten Einzelländer-ETFs und setzt stärker auf breite Bausteine:
+        MSCI&nbsp;World&nbsp;ex&nbsp;USA mit 36&nbsp;% statt 23&nbsp;%, dazu höhere Gewichte für Lateinamerika,
+        die Golfstaaten und EMEA. Die übrigen Schwellenländer deckt der EM&nbsp;ex&nbsp;China ab; im
+        Original übernimmt das der MSCI&nbsp;Emerging&nbsp;Markets.</p>
+        <p>Im Altersvorsorgedepot sind nur Fonds bis Risikoklasse&nbsp;5 zugelassen: Der Korea-ETF
+        (Risikoklasse&nbsp;6) fehlt deshalb, Südkorea bleibt über den EM&nbsp;ex&nbsp;China enthalten. Wo das
+        Original ausschüttende Anteilsklassen nutzt, steht hier die thesaurierende; einen MDAX-ETF gibt es
+        von Xtrackers nur ausschüttend. Der DAX trägt deshalb 3&nbsp;%, und die Nebenwerte kommen über den
+        MSCI World Small Cap (3&nbsp;%)&nbsp;— weltweit statt nur aus den USA und Europa. Weil davon rund
+        60&nbsp;% auf US-Werte entfallen, steht der MSCI&nbsp;USA bei 29&nbsp;%.</p>
       </div>
     </div>
   </div>
@@ -2845,7 +2853,7 @@ const REGIONS=(()=>{
       tr.className="row"+(e.grp==="GOLD"?" gold":"");
       tr.innerHTML=
         `<td class="nm">${esc(e.name).replace(/ (\S+)$/," $1")}${e.de?"":' <span class="tag">Amundi · FR</span>'}</td>`+
-        `<td class="ctry">${esc(e.region).replace(/ ([—–])/g,"\u00a0$1")}</td>`+
+        `<td class="ctry">${esc(e.region).replace(/ ([—–])/g,"\u00a0$1")}${e.n?`<span class="cnt">rund ${e.n.toLocaleString("de-DE")} Werte</span>`:""}</td>`+
         `<td class="isin">${e.isin}</td>`+
         `<td class="ter"><span class="ter-l">TER </span>${fmtPct(e.ter,2).replace(" ","\u00a0")}${e.terNote?'<a class="fn" href="#ter-note" aria-label="Hinweis zur TER des Stoxx Europe 600">*</a>':""}</td>`+
         `<td class="share"><div class="sharecell"><span class="trk" aria-hidden="true"><span class="f" style="--w:${(e.rate/max*100).toFixed(1)}%;--i:${n++}"></span></span><span class="num">${e.rate} %</span></div></td>`;
