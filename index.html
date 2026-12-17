@@ -525,6 +525,7 @@ table.port{table-layout:fixed;font-size:var(--t-small)}
 .port .nm{font-size:var(--t-body);font-weight:500;line-height:1.35}
 .port .isin{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
 .port .ctry{color:var(--muted)}
+.port .ctry .cnt{display:block;margin-top:3px;font-variant-numeric:tabular-nums}
 .port .share{text-align:right}
 .sharecell{display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:12px}
 .sharecell .trk{height:8px;background:var(--track);border-radius:99px;overflow:hidden}
@@ -836,7 +837,7 @@ footer :focus-visible{outline-color:var(--navy-ink)}
     <details class="switch" id="switch">
       <summary class="mark">Das Rickmersche Portfolio<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
       <ul class="switch-menu" aria-label="Portfolio wählen">
-        <li><a href="./" aria-current="page"><b>Rickmersches Portfolio</b><span>Das Original: 16 Positionen mit Gold</span></a></li>
+        <li><a href="./" aria-current="page"><b>Rickmersches Portfolio</b><span>Das Original: 39 Positionen mit Gold</span></a></li>
         <li><a href="altersvorsorge.html"><b>Rickmersches Altersvorsorgedepot</b><span>Variante: 14 thesaurierende ETFs</span></a></li>
       </ul>
     </details>
@@ -863,14 +864,14 @@ footer :focus-visible{outline-color:var(--navy-ink)}
       deutschen Anbietern und physischem Gold&nbsp;— festgeschrieben als dauerhaftes Regelwerk.</p>
       <div class="act" data-rise style="--i:1">
         <a class="btn" href="#rechner">Sparsumme umrechnen</a>
-        <a class="textlink" href="#bausteine">Alle 16 Bausteine ansehen</a>
+        <a class="textlink" href="#bausteine">Alle 39 Bausteine ansehen</a>
       </div>
       <dl class="facts" data-rise style="--i:2">
-        <div><dt>Positionen</dt><dd>16</dd></div>
-        <div><dt>Enthaltene Einzelwerte</dt><dd><span class="qual">über</span> 2.600</dd></div>
-        <div><dt>Länder</dt><dd>50</dd></div>
-        <div><dt>Industrieländer</dt><dd id="f-dm">78&nbsp;%</dd></div>
-        <div><dt>Schwellenländer</dt><dd id="f-em">19&nbsp;%</dd></div>
+        <div><dt>Positionen</dt><dd>39</dd></div>
+        <div><dt>Enthaltene Einzelwerte</dt><dd><span class="qual">über</span> 5.000</dd></div>
+        <div><dt>Länder</dt><dd>59</dd></div>
+        <div><dt>Industrieländer</dt><dd id="f-dm">75&nbsp;%</dd></div>
+        <div><dt>Schwellen- und Frontier-Märkte</dt><dd id="f-em">22&nbsp;%</dd></div>
         <div><dt>Gold</dt><dd>3&nbsp;%</dd></div>
       </dl>
     </div>
@@ -896,47 +897,102 @@ footer :focus-visible{outline-color:var(--navy-ink)}
 <script>
 "use strict";
 /* ════════════════════════════════════════════════════════════
-   DATENMODELL — Sparraten & genäherte Index-Ländergewichte
-   (Stand Juni 2026, gerundet; werden je ETF auf 100 normiert)
+   DATENMODELL — Sparraten, Zahl der Werte & genäherte Index-Ländergewichte
+   (Stand Dezember 2026, gerundet; Gewichte werden je ETF auf 100 normiert)
+   Quellen der Ländergewichte:
+   · World ex USA, Stoxx Europe 600, Europe Small Cap, Nordic, Pacific ex Japan:
+     Länderverteilung laut Fondsportal (finanzfluss.de), Dezember 2026
+   · MSCI Emerging Markets: MSCI-Factsheet vom 30.11.2026 (fünf größte Länder),
+     übrige Länder anteilig nach Portalangabe
+   · EM Latin America, GCC Select, EM EMEA: wie in altersvorsorge.html
+     (Indexzusammensetzung laut Xtrackers, abgerufen am 15.12.2026)
+   · Africa Top 50: MSCI-Factsheet vom 30.11.2026
+   · S&P Select Frontier: Portalangabe (comdirect), November 2026; im Ausland
+     notierte oder eingetragene Unternehmen sind dem Land ihres Geschäfts
+     zugeordnet (USA → Argentinien, Großbritannien → Georgien); Pakistan ist
+     dort nicht einzeln ausgewiesen und mit dem letzten bekannten Gewicht
+     fortgeführt, der nicht zuordenbare Rest (unter 3 %) ist anteilig verteilt
+   n = ungefähre Zahl der Werte je Position (Indexbestandteile bzw.
+       Fondspositionen laut Xtrackers und Indexanbietern, gerundet)
    ════════════════════════════════════════════════════════════ */
 const ETFS=[
- {key:"usa",   name:"Xtrackers MSCI USA UCITS ETF 1D", short:"MSCI USA (Dist)", isin:"IE00BK1PV445", rate:30, grp:"DM",
-  region:"USA", de:true, countries:{us:100}},
- {key:"wexus", name:"Xtrackers MSCI World ex USA UCITS ETF 1D", short:"MSCI World ex USA (Dist)", isin:"IE000Z0FC0G5", rate:36, grp:"DM",
-  region:"Japan, Kanada, GB, Schweiz, Frankreich (+ ~17 weitere) — Industrieländer ohne USA", de:true,
-  countries:{jp:21,ca:12,gb:10.5,ch:8.3,fr:8.3,de:8,au:6.5,nl:4,se:3,it:3,es:2.5,dk:2,hk:1.7,sg:1.5,fi:1,be:0.9,il:0.9,no:0.7,ie:0.4,at:0.3,nz:0.3,pt:0.2}},
- {key:"stoxx", name:"Xtrackers Stoxx Europe 600 UCITS ETF 1D", short:"Stoxx Europe 600 (Dist)", isin:"LU2581375156", rate:8, grp:"DM",
-  region:"GB, Frankreich, Deutschland, Schweiz, Niederlande (+ ~12 weitere) — Industrieländer Europa", de:true,
-  countries:{gb:22,fr:16,de:15,ch:14,nl:6.5,se:5,it:4.5,es:4.5,dk:3.5,fi:1.5,be:1.5,no:1.5,ie:1,at:0.8,pt:0.5,pl:0.4,lu:0.2}},
- {key:"latam", name:"Xtrackers MSCI EM Latin America Swap UCITS ETF 1C", short:"EM Latin America Swap (Acc)", isin:"LU0292108619", rate:5, grp:"EM",
-  region:"Brasilien, Mexiko, Chile (+ Peru, Kolumbien) — Schwellenländer Lateinamerika", de:true,
-  countries:{br:55,mx:30,cl:8,pe:5,co:2}},
- {key:"gcc",   name:"Xtrackers MSCI GCC Select Swap UCITS ETF 1C", short:"MSCI GCC Select Swap (Acc)", isin:"IE00BQXKVQ19", rate:3, grp:"EM",
-  region:"Saudi-Arabien, VAE, Katar, Kuwait (+ Bahrain, Oman) — Golf-Kooperationsrat", de:true,
-  countries:{sa:57,ae:17,qa:13,kw:10,bh:2,om:1}},
- {key:"emea",  name:"Xtrackers MSCI EM Europe, Middle East & Africa ESG Swap UCITS ETF 1C", short:"EM EMEA Swap (Acc)", isin:"LU0292109005", rate:3, grp:"EM",
-  region:"Saudi-Arabien, Südafrika, VAE (+ Katar, Polen u. a.) — Schwellenländer Europa / Naher Osten / Afrika", de:true,
-  countries:{sa:32,za:29,ae:10,pl:8,qa:7,kw:5,gr:4,tr:2.5,hu:1.5,cz:1}},
- {key:"emxc",  name:"Xtrackers MSCI Emerging Markets ex China UCITS ETF 1C", short:"EM ex China (Acc)", isin:"IE00BM67HJ62", rate:2, grp:"EM",
-  region:"Taiwan, Indien, Südkorea (+ ~20 weitere) — Schwellenländer ohne China", de:true,
-  countries:{tw:27,in:22,kr:17,br:6,sa:5,za:4,mx:3,id:2,th:2,my:2,ae:1.5,pl:1.5,qa:1.2,kw:1,tr:1,ph:0.8,cl:0.7,gr:0.6,pe:0.4,hu:0.4,cz:0.3,co:0.2,eg:0.1}},
- {key:"china", name:"Xtrackers MSCI China UCITS ETF 1D", short:"MSCI China (Dist)", isin:"LU2456436083", rate:2, grp:"EM",
-  region:"China", de:true, countries:{cn:100}},
- {key:"india", name:"Xtrackers MSCI India Swap UCITS ETF 1C", short:"MSCI India Swap (Acc)", isin:"LU0514695187", rate:2, grp:"EM",
-  region:"Indien", de:true, countries:{in:100}},
- {key:"japan", name:"Xtrackers MSCI Japan UCITS ETF 1D", short:"MSCI Japan (Dist)", isin:"LU2581375230", rate:1, grp:"DM",
+ {key:"usa", name:"Xtrackers MSCI USA UCITS ETF 1D", short:"MSCI USA (Dist)", isin:"IE00BK1PV445", rate:28, grp:"DM", n:540,
+  region:"USA — große und mittlere Unternehmen", de:true, countries:{us:100}},
+ {key:"r2000", name:"Xtrackers Russell 2000 UCITS ETF 1C", short:"Russell 2000 (Acc)", isin:"IE00BJZ2DD79", rate:2, grp:"DM", n:2000,
+  region:"USA — Nebenwerte", de:true, countries:{us:100}},
+ {key:"wexus", name:"Xtrackers MSCI World ex USA UCITS ETF 1D", short:"MSCI World ex USA (Dist)", isin:"IE000Z0FC0G5", rate:23, grp:"DM", n:740,
+  region:"Japan, GB, Kanada, Schweiz, Deutschland (+ 17 weitere) — Industrieländer ohne USA", de:true, countries:{jp:20.79,gb:12.35,ca:12.28,ch:9.05,de:7.56,fr:7.49,au:5.74,nl:4.77,es:3.34,se:2.91,it:2.52,sg:1.55,hk:1.54,dk:1.5,il:0.92,be:0.79,fi:0.74,no:0.57,ie:0.53,at:0.31,pt:0.17,nz:0.16}},
+ {key:"stoxx", name:"Xtrackers Stoxx Europe 600 UCITS ETF 1D", short:"Stoxx Europe 600 (Dist)", isin:"LU2581375156", rate:4, grp:"DM", n:600,
+  region:"GB, Schweiz, Deutschland, Frankreich, Niederlande (+ 12 weitere) — Industrieländer Europa", de:true, countries:{gb:21.93,ch:15.19,de:13.03,fr:11.91,nl:8.54,es:5.47,se:5.21,it:4.81,dk:2.71,be:1.52,fi:1.42,no:1.29,pl:1,ie:0.96,at:0.6,pt:0.28,lu:0.07}},
+ {key:"eusc", name:"Xtrackers MSCI Europe Small Cap UCITS ETF 1D", short:"MSCI Europe Small Cap (Dist)", isin:"LU3456232308", rate:2, grp:"DM", n:860,
+  region:"GB, Schweden, Schweiz, Deutschland, Frankreich (+ 10 weitere) — Nebenwerte Europa", de:true, countries:{gb:26.56,se:11.54,ch:9.86,de:9.14,fr:7.94,it:5.79,no:5.15,dk:4.55,es:3.32,nl:3.29,be:3.12,fi:2.24,at:2.09,ie:1.06,pt:0.45}},
+ {key:"japan", name:"Xtrackers MSCI Japan UCITS ETF 1D", short:"MSCI Japan (Dist)", isin:"LU2581375230", rate:2, grp:"DM", n:170,
   region:"Japan", de:true, countries:{jp:100}},
- {key:"korea", name:"Xtrackers MSCI Korea UCITS ETF 1C", short:"MSCI Korea (Acc)", isin:"LU0292100046", rate:1, grp:"EM",
+ {key:"dax", name:"Xtrackers DAX UCITS ETF 1D", short:"DAX (Dist)", isin:"LU1349386927", rate:1, grp:"DM", n:40,
+  region:"Deutschland — Standardwerte", de:true, countries:{de:100}},
+ {key:"mdax", name:"Xtrackers MDAX ESG Screened UCITS ETF 1D", short:"MDAX ESG Screened (Dist)", isin:"IE00B9MRJJ36", rate:1, grp:"DM", n:45,
+  region:"Deutschland — mittelgroße Unternehmen", de:true, countries:{de:100}},
+ {key:"ftse100", name:"Xtrackers FTSE 100 Income UCITS ETF 1D", short:"FTSE 100 Income (Dist)", isin:"LU0292097234", rate:1, grp:"DM", n:100,
+  region:"Großbritannien — Standardwerte", de:true, countries:{gb:100}},
+ {key:"ftse250", name:"Xtrackers FTSE 250 UCITS ETF 1D", short:"FTSE 250 (Dist)", isin:"LU0292097317", rate:1, grp:"DM", n:250,
+  region:"Großbritannien — mittelgroße Unternehmen", de:true, countries:{gb:100}},
+ {key:"cac", name:"Xtrackers CAC 40 UCITS ETF 1D", short:"CAC 40 (Dist)", isin:"LU0322250985", rate:1, grp:"DM", n:40,
+  region:"Frankreich", de:true, countries:{fr:100}},
+ {key:"mib", name:"Xtrackers FTSE MIB UCITS ETF 1D", short:"FTSE MIB (Dist)", isin:"LU0274212538", rate:1, grp:"DM", n:40,
+  region:"Italien", de:true, countries:{it:100}},
+ {key:"spain", name:"Xtrackers Spain UCITS ETF 1D", short:"Spain (Dist)", isin:"LU0994505336", rate:1, grp:"DM", n:40,
+  region:"Spanien", de:true, countries:{es:100}},
+ {key:"swiss", name:"Xtrackers Switzerland UCITS ETF 1D", short:"Switzerland (Dist)", isin:"LU0274221281", rate:1, grp:"DM", n:20,
+  region:"Schweiz", de:true, countries:{ch:100}},
+ {key:"nordic", name:"Xtrackers MSCI Nordic UCITS ETF 1D", short:"MSCI Nordic (Dist)", isin:"IE00B9MRHC27", rate:1, grp:"DM", n:115,
+  region:"Schweden, Dänemark, Finnland, Norwegen — Nordeuropa", de:true, countries:{se:46.96,dk:23.74,fi:12.17,no:9.79}},
+ {key:"atx", name:"Xtrackers ATX UCITS ETF 1C", short:"ATX (Acc)", isin:"LU0659579063", rate:1, grp:"DM", n:20,
+  region:"Österreich", de:true, countries:{at:100}},
+ {key:"canada", name:"Xtrackers MSCI Canada Screened UCITS ETF 1C", short:"MSCI Canada Screened (Acc)", isin:"LU0476289540", rate:1, grp:"DM", n:80,
+  region:"Kanada", de:true, countries:{ca:100}},
+ {key:"asx", name:"Xtrackers S&P ASX 200 UCITS ETF 1D", short:"S&P ASX 200 (Dist)", isin:"LU0328474803", rate:1, grp:"DM", n:200,
+  region:"Australien", de:true, countries:{au:100}},
+ {key:"sing", name:"Xtrackers MSCI Singapore UCITS ETF 1C", short:"MSCI Singapore (Acc)", isin:"LU0659578842", rate:1, grp:"DM", n:85,
+  region:"Singapur", de:true, countries:{sg:100}},
+ {key:"pacxj", name:"Xtrackers MSCI Pacific ex Japan UCITS ETF 1D", short:"MSCI Pacific ex Japan (Dist)", isin:"LU2755521270", rate:1, grp:"DM", n:105,
+  region:"Australien, Singapur, Hongkong, Neuseeland — Pazifik ohne Japan", de:true, countries:{au:64.02,sg:16.59,hk:14.79,nz:1.73}},
+ {key:"em", name:"Xtrackers MSCI Emerging Markets UCITS ETF 1D", short:"MSCI Emerging Markets (Dist)", isin:"IE000GWA2J58", rate:5, grp:"EM", n:1150,
+  region:"Taiwan, China, Südkorea, Indien, Brasilien (+ 19 weitere) — Schwellenländer weltweit", de:true, countries:{tw:27.2,cn:20.28,kr:18.14,in:13.87,br:4.09,za:2.83,sa:2.54,mx:1.92,ae:1.38,pl:1.33,th:1.04,my:1.02,gr:0.66,kw:0.62,qa:0.5,cl:0.45,id:0.43,tr:0.39,hu:0.37,ph:0.28,pe:0.27,co:0.2,cz:0.13,eg:0.05}},
+ {key:"china", name:"Xtrackers MSCI China UCITS ETF 1D", short:"MSCI China (Dist)", isin:"LU2456436083", rate:1, grp:"EM", n:590,
+  region:"China", de:true, countries:{cn:100}},
+ {key:"taiwan", name:"Xtrackers MSCI Taiwan UCITS ETF 1D", short:"MSCI Taiwan (Dist)", isin:"LU2928641757", rate:1, grp:"EM", n:80,
+  region:"Taiwan", de:true, countries:{tw:100}},
+ {key:"korea", name:"Xtrackers MSCI Korea UCITS ETF 1C", short:"MSCI Korea (Acc)", isin:"LU0292100046", rate:1, grp:"EM", n:75,
   region:"Südkorea", de:true, countries:{kr:100}},
- {key:"malay", name:"Xtrackers MSCI Malaysia UCITS ETF 1C", short:"MSCI Malaysia (Acc)", isin:"LU0514694370", rate:1, grp:"EM",
+ {key:"india", name:"Xtrackers MSCI India Swap UCITS ETF 1C", short:"MSCI India Swap (Acc)", isin:"LU0514695187", rate:1, grp:"EM", n:165,
+  region:"Indien", de:true, countries:{in:100}},
+ {key:"malay", name:"Xtrackers MSCI Malaysia UCITS ETF 1C", short:"MSCI Malaysia (Acc)", isin:"LU0514694370", rate:1, grp:"EM", n:25,
   region:"Malaysia", de:true, countries:{my:100}},
- {key:"dax",   name:"Xtrackers DAX UCITS ETF 1D", short:"DAX (Dist)", isin:"LU1349386927", rate:1, grp:"DM",
-  region:"Deutschland", de:true, countries:{de:100}},
- {key:"mdax",  name:"Xtrackers MDAX ESG Screened UCITS ETF 1D", short:"MDAX ESG Screened (Dist)", isin:"IE00B9MRJJ36", rate:1, grp:"DM",
-  region:"Deutschland", de:true, countries:{de:100}},
- {key:"sdax",  name:"Amundi SDAX UCITS ETF Dist", short:"SDAX (Dist)", isin:"LU2611732475", rate:1, grp:"DM",
-  region:"Deutschland", de:false, countries:{de:100}},
- {key:"gold",  name:"EUWAX Gold II", short:"EUWAX Gold II (ETC)", isin:"DE000EWG2LD7", rate:3, grp:"GOLD",
+ {key:"thai", name:"Xtrackers MSCI Thailand UCITS ETF 1C", short:"MSCI Thailand (Acc)", isin:"LU0514694701", rate:1, grp:"EM", n:25,
+  region:"Thailand", de:true, countries:{th:100}},
+ {key:"indo", name:"Xtrackers MSCI Indonesia Swap UCITS ETF 1C", short:"MSCI Indonesia Swap (Acc)", isin:"LU0476289623", rate:1, grp:"EM", n:10,
+  region:"Indonesien", de:true, countries:{id:100}},
+ {key:"phil", name:"Xtrackers MSCI Philippines UCITS ETF 1C", short:"MSCI Philippines (Acc)", isin:"LU0592215403", rate:1, grp:"EM", n:40,
+  region:"Philippinen", de:true, countries:{ph:100}},
+ {key:"viet", name:"Xtrackers Vietnam Swap UCITS ETF 1C", short:"Vietnam Swap (Acc)", isin:"LU0322252924", rate:1, grp:"EM", n:30,
+  region:"Vietnam", de:true, countries:{vn:100}},
+ {key:"pak", name:"Xtrackers MSCI Pakistan Swap UCITS ETF 1C", short:"MSCI Pakistan Swap (Acc)", isin:"LU0659579147", rate:1, grp:"EM", n:105,
+  region:"Pakistan", de:true, countries:{pk:100}},
+ {key:"brazil", name:"Xtrackers MSCI Brazil UCITS ETF 1C", short:"MSCI Brazil (Acc)", isin:"LU0292109344", rate:1, grp:"EM", n:45,
+  region:"Brasilien", de:true, countries:{br:100}},
+ {key:"mexico", name:"Xtrackers MSCI Mexico UCITS ETF 1C", short:"MSCI Mexico (Acc)", isin:"LU0476289466", rate:1, grp:"EM", n:20,
+  region:"Mexiko", de:true, countries:{mx:100}},
+ {key:"latam", name:"Xtrackers MSCI EM Latin America Swap UCITS ETF 1C", short:"EM Latin America Swap (Acc)", isin:"LU0292108619", rate:1, grp:"EM", n:80,
+  region:"Brasilien, Mexiko, Chile (+ Peru, Kolumbien) — Schwellenländer Lateinamerika", de:true, countries:{br:60.58,mx:24.2,cl:6.5,pe:6.21,co:2.51}},
+ {key:"gcc", name:"Xtrackers MSCI GCC Select Swap UCITS ETF 1C", short:"MSCI GCC Select Swap (Acc)", isin:"IE00BQXKVQ19", rate:1, grp:"EM", n:75,
+  region:"Saudi-Arabien, VAE, Kuwait, Katar (+ Oman, Bahrain) — Golf-Kooperationsrat", de:true, countries:{sa:55.92,ae:23.36,kw:10.3,qa:8.17,om:1.74,bh:0.51}},
+ {key:"emea", name:"Xtrackers MSCI EM Europe, Middle East & Africa ESG Swap UCITS ETF 1C", short:"EM EMEA Swap (Acc)", isin:"LU0292109005", rate:1, grp:"EM", n:40,
+  region:"Südafrika, Saudi-Arabien, VAE (+ Polen, Griechenland u. a.) — Schwellenländer Europa / Naher Osten / Afrika", de:true, countries:{za:45.24,sa:19.51,ae:13.49,pl:10.12,gr:4.32,qa:3.91,eg:1.19,cz:1.18,hu:1.05}},
+ {key:"africa", name:"Xtrackers MSCI Africa Top 50 Swap UCITS ETF 1C", short:"MSCI Africa Top 50 Swap (Acc)", isin:"LU0592217524", rate:1, grp:"EM", n:35,
+  region:"Südafrika, Marokko, Ägypten, Kenia — Afrika", de:true, countries:{za:52.05,ma:20.92,eg:13.67,ke:13.36}},
+ {key:"front", name:"Xtrackers S&P Select Frontier Swap UCITS ETF 1C", short:"S&P Select Frontier Swap (Acc)", isin:"LU0328476410", rate:1, grp:"EM", n:40,
+  region:"Vietnam, Argentinien, Rumänien, Oman (+ 6 weitere) — Frontier-Märkte", de:true, countries:{vn:23.74,ar:22.78,ro:13.33,om:9.6,ma:8.68,ge:7.36,kz:6.69,pa:2.84,bh:1.34,pk:1.13}},
+ {key:"gold",  name:"EUWAX Gold II", short:"EUWAX Gold II (ETC)", isin:"DE000EWG2LD7", rate:3, grp:"GOLD", n:0,
   region:"Kein Länderbezug — physisch hinterlegtes Gold, verwahrt in Deutschland", de:true, countries:null}
 ];
 
@@ -946,19 +1002,20 @@ fi:"Finnland",be:"Belgien",il:"Israel",no:"Norwegen",ie:"Irland",at:"Österreich
 lu:"Luxemburg",pl:"Polen",gr:"Griechenland",hu:"Ungarn",cz:"Tschechien",tr:"Türkei",cn:"China",in:"Indien",
 kr:"Südkorea",tw:"Taiwan",my:"Malaysia",id:"Indonesien",th:"Thailand",ph:"Philippinen",br:"Brasilien",mx:"Mexiko",
 cl:"Chile",pe:"Peru",co:"Kolumbien",sa:"Saudi-Arabien",ae:"Ver. Arab. Emirate",qa:"Katar",kw:"Kuwait",
-bh:"Bahrain",om:"Oman",za:"Südafrika",eg:"Ägypten"};
+bh:"Bahrain",om:"Oman",za:"Südafrika",eg:"Ägypten",vn:"Vietnam",pk:"Pakistan",ar:"Argentinien",
+ro:"Rumänien",kz:"Kasachstan",ge:"Georgien",ma:"Marokko",ke:"Kenia",pa:"Panama"};
 
 const GEO={
  "Nordamerika":["us","ca"],
- "Europa":["gb","ch","fr","de","nl","se","it","es","dk","fi","be","no","ie","at","pt","lu","pl","gr","hu","cz","tr"],
- "Asien-Pazifik":["jp","cn","in","kr","tw","my","id","th","ph","hk","sg","au","nz"],
+ "Europa":["gb","ch","fr","de","nl","se","it","es","dk","fi","be","no","ie","at","pt","lu","pl","gr","hu","cz","tr","ro","ge"],
+ "Asien-Pazifik":["jp","cn","in","kr","tw","my","id","th","ph","hk","sg","au","nz","vn","pk","kz"],
  "Naher Osten":["sa","ae","qa","kw","bh","om","il"],
- "Lateinamerika":["br","mx","cl","pe","co"],
- "Afrika":["za","eg"]
+ "Lateinamerika":["br","mx","cl","pe","co","ar","pa"],
+ "Afrika":["za","eg","ma","ke"]
 };
 const GROUPS=[
  {grp:"DM",label:"Industrieländer"},
- {grp:"EM",label:"Schwellenländer"},
+ {grp:"EM",label:"Schwellen- und Frontier-Märkte"},
  {grp:"GOLD",label:"Gold (physisch)"}
 ];
 /* Kartenstufen: angezeigter (auf 0,1 gerundeter) Anteil an der Sparrate → Farbstufe q1 (hell) … q4 (kräftig) */
@@ -1127,7 +1184,7 @@ const REGIONS=(()=>{
       <h2 id="h-karte">Wohin jeder Euro fließt</h2>
       <p class="sec-body prose">Jedes farbig markierte Land ist über mindestens einen Baustein des Sparplans im
       Portfolio vertreten. Der Prozentwert gibt an, welcher Anteil der monatlichen Sparrate&nbsp;— über alle
-      sechzehn Positionen hinweg verrechnet&nbsp;— auf dieses Land entfällt. Da einzelne Länder in mehreren
+      39 Positionen hinweg verrechnet&nbsp;— auf dieses Land entfällt. Da einzelne Länder in mehreren
       ETFs enthalten sind (Japan etwa im Japan-ETF <em>und</em> im World&nbsp;ex&nbsp;USA), wurden die
       Index-Ländergewichte mit der jeweiligen Sparrate multipliziert und aufsummiert.</p>
     </div>
@@ -1136,7 +1193,7 @@ const REGIONS=(()=>{
       <ul class="regions" id="regions" aria-label="Region auf der Karte hervorheben"></ul>
       <figure class="stage">
         <svg id="worldmap" viewBox="0 0 1010 666" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title">
-<title id="map-title">Weltkarte der 50 Portfolio-Länder, eingefärbt nach Anteil an der Sparrate. Alle Werte stehen in der Länderliste unter der Karte.</title>
+<title id="map-title">Weltkarte der 59 Portfolio-Länder, eingefärbt nach Anteil an der Sparrate. Alle Werte stehen in der Länderliste unter der Karte.</title>
 <path
 		d="m 479.68275,331.6274 -0.077,0.025 -0.258,0.155 -0.147,0.054 -0.134,0.027 -0.105,-0.011 -0.058,-0.091 0.006,-0.139 -0.024,-0.124 -0.02,-0.067 0.038,-0.181 0.086,-0.097 0.119,-0.08 0.188,0.029 0.398,0.116 0.083,0.109 10e-4,0.072 -0.073,0.119 z"
 		aria-label="Andorra"
@@ -2429,10 +2486,14 @@ const REGIONS=(()=>{
       </figure>
     </div>
 
-    <div class="list-head"><h3>Länderanteile an der Sparrate</h3><span>50 Länder, absteigend sortiert</span></div>
+    <div class="list-head"><h3>Länderanteile an der Sparrate</h3><span>59 Länder, absteigend sortiert</span></div>
     <ol class="country-list" id="countrylist"></ol>
-    <p class="method">Methodik: gerundete Näherungswerte auf Basis der
-    Index-Ländergewichte (Stand Juni&nbsp;2026). Die Gewichte innerhalb der Indizes verschieben sich
+    <p class="method">Methodik: gerundete Näherungswerte auf Basis der Index-Ländergewichte laut
+    Indexanbietern, Xtrackers und Fondsportalen (Stand Oktober bis Dezember&nbsp;2026). ETFs auf ein
+    einzelnes Land wie DAX oder MSCI&nbsp;Japan zählen ganz zu diesem Land. Im Frontier-Index sind im Ausland
+    notierte oder eingetragene Unternehmen dem Land ihres Geschäfts zugeordnet&nbsp;— die in London
+    notierten georgischen Banken zu Georgien, MercadoLibre zu Argentinien; ein nicht zuordenbarer Rest von
+    unter 3&nbsp;% dieses Index ist anteilig verteilt. Die Gewichte innerhalb der Indizes verschieben sich
     laufend mit den Marktkapitalisierungen; die Karte zeigt die Größenordnung, keine tagesaktuelle
     Messung. Gold (3&nbsp;%) ist keinem Land zugeordnet&nbsp;— die Länderwerte summieren sich daher auf 97&nbsp;%.</p>
   </div>
@@ -2458,25 +2519,31 @@ const REGIONS=(()=>{
 <section id="bausteine" aria-labelledby="h-bausteine">
   <div class="wrap">
     <div class="grid sec-head">
-      <h2 id="h-bausteine">Sechzehn Positionen, ein Regelwerk</h2>
-      <p class="sec-body prose">Fünfzehn ETFs und ein Gold-ETC, jeden Monat in unverändertem Verhältnis bespart.
-      Die Spalte rechts zeigt den Anteil jeder Position an der monatlichen Sparrate.</p>
+      <h2 id="h-bausteine">39 Positionen, ein Regelwerk</h2>
+      <p class="sec-body prose">38 ETFs und ein Gold-ETC, jeden Monat in unverändertem Verhältnis bespart.
+      Unter den abgedeckten Ländern steht, wie viele Werte jede Position ungefähr enthält; die Spalte rechts
+      zeigt ihren Anteil an der monatlichen Sparrate.</p>
     </div>
     <div class="tablewrap">
       <table class="port" id="porttable">
-        <caption class="sr-only">Die sechzehn Positionen des Sparplans, gruppiert nach Industrieländern, Schwellenländern und Gold</caption>
+        <caption class="sr-only">Die 39 Positionen des Sparplans, gruppiert nach Industrieländern, Schwellen- und Frontier-Märkten und Gold</caption>
         <colgroup><col class="c-name"><col class="c-reg"><col class="c-isin"><col class="c-share"></colgroup>
         <thead>
-          <tr><th scope="col">Position</th><th scope="col">Abgedeckte Länder / Region</th><th scope="col">ISIN</th><th scope="col" style="text-align:right">Anteil an der Sparrate</th></tr>
+          <tr><th scope="col">Position</th><th scope="col">Abgedeckte Länder / Region, Zahl der Werte</th><th scope="col">ISIN</th><th scope="col" style="text-align:right">Anteil an der Sparrate</th></tr>
         </thead>
         <tfoot><tr><td colspan="3">Summe</td><td class="num">100&nbsp;%</td></tr></tfoot>
       </table>
     </div>
-    <p class="method">Einzelwerte: Zusammen halten die ETFs über 2.600 verschiedene Aktien. Gezählt ist nur,
-    was die physisch nachbildenden ETFs laut den Bestandslisten von Xtrackers und Amundi tatsächlich halten
-    (Stand Oktober&nbsp;2026). Aktien, die in mehreren ETFs stecken, zählen einmal; der ETF, den der
-    MSCI-China-ETF selbst hält, ist aufgeschlüsselt. Nicht mitgezählt sind die Indexwerte der vier
-    Swap-ETFs, Bargeld, Derivate und Geldmarktfonds. Die tatsächliche Zahl liegt daher eher höher.</p>
+    <p class="method">Zahl der Werte: Je Position ist gerundet angegeben, wie viele Aktien der abgebildete
+    Index bzw. der Fonds enthält (Angaben von Xtrackers und den Indexanbietern, Stand Dezember&nbsp;2026); bei
+    den neun Swap-ETFs sind es die Werte des Index, den der Fonds synthetisch nachbildet. Die Zahlen lassen
+    sich nicht addieren, weil viele Aktien in mehreren ETFs stecken.</p>
+    <p class="method">Einzelwerte: Ohne Doppelzählung enthält das Portfolio über 5.000 verschiedene Aktien.
+    So viele Werte führen allein die fünf breitesten physisch nachbildenden ETFs (MSCI&nbsp;USA,
+    Russell&nbsp;2000, MSCI&nbsp;World&nbsp;ex&nbsp;USA, MSCI&nbsp;Europe Small Cap und MSCI&nbsp;Emerging
+    Markets), deren Indizes nach Region und Unternehmensgröße getrennt sind und sich kaum überschneiden.
+    Die Zahl ist eine Untergrenze aus den Indexgrößen, keine Auszählung der Bestandslisten; weitere
+    kleinere Unternehmen aus einzelnen Länder-ETFs und die Indexwerte der Swap-ETFs sind nicht mitgezählt.</p>
   </div>
 </section>
 
@@ -2506,21 +2573,25 @@ const REGIONS=(()=>{
         <p>Ein einzelner Welt-ETF gewichtet stur nach Marktkapitalisierung&nbsp;— die USA stellen dort
         rund zwei Drittel, ohne dass der Anleger eingreifen kann. Hier ist jede Region ein eigener
         Regler: die USA bewusst auf <strong>30&nbsp;%</strong> dosiert, die übrigen Industrieländer
-        mit 36&nbsp;% dagegen gestellt, Schwellenländer bis auf Länderebene
-        (China, Indien, Korea, Malaysia) einzeln steuerbar.</p>
+        mit 45&nbsp;% dagegen gestellt, Schwellenländer bis auf Länderebene
+        (von China und Indien bis Vietnam und Pakistan) einzeln steuerbar.</p>
       </li>
       <li data-globe-on="b">
         <h3>Doppelte Diversifikation</h3>
         <p>USA und <em>World ex USA</em> ergeben zusammen den kompletten Industrieländer-Markt&nbsp;—
-        nur eben in selbst gewählter Mischung. Die Schwellenländer sind in vier Regionalblöcke
-        (Asien-Einzelländer, EM&nbsp;ex&nbsp;China, Lateinamerika, EMEA/GCC) zerlegt, sodass keine
-        Weltgegend von der Entwicklung einer anderen verdeckt wird.</p>
+        nur eben in selbst gewählter Mischung; Nebenwerte-ETFs für die USA und Europa reichen bis zu den
+        kleineren Unternehmen. Darüber liegt eine zweite Ebene aus Länder-ETFs, von Kanada bis Singapur.
+        Die Schwellenländer sind über einen breiten Schwellenländer-ETF und zwölf Einzelländer-ETFs
+        vertreten; Regionalblöcke für Lateinamerika, die Golfstaaten, EMEA, Afrika und die Frontier-Märkte
+        reichen bis in Länder wie Rumänien, Marokko oder Kenia, sodass keine Weltgegend von der Entwicklung
+        einer anderen verdeckt wird.</p>
       </li>
       <li data-globe-on="b">
-        <h3>Heimatmarkt in drei Stufen</h3>
-        <p>DAX, MDAX und SDAX bilden den deutschen Markt über alle Größenklassen ab&nbsp;— vom Weltkonzern
-        bis zum Mittelständler. Zusammen mit den Deutschland-Anteilen in Stoxx&nbsp;600 und
-        World&nbsp;ex&nbsp;USA entfallen rund <strong>7&nbsp;%</strong> der Sparrate auf den Heimatmarkt.</p>
+        <h3>Heimatmarkt mit eigenem Gewicht</h3>
+        <p>DAX und MDAX bilden die großen und die mittelgroßen deutschen Unternehmen ab; kleinere Werte
+        kommen über den europäischen Nebenwerte-ETF hinzu. Zusammen mit den Deutschland-Anteilen in
+        Stoxx&nbsp;600 und World&nbsp;ex&nbsp;USA entfallen rund <strong>4,5&nbsp;%</strong> der Sparrate
+        auf den Heimatmarkt.</p>
       </li>
       <li data-globe-on="b">
         <h3>Kleine Raten, volle Struktur</h3>
@@ -2539,7 +2610,7 @@ const REGIONS=(()=>{
     <div class="grid sec-head">
       <h2 id="h-anker">Der deutsche Anker</h2>
       <p class="lead sec-body anchor-lead">Bewusste Grundsatzentscheidung dieses Portfolios ist die Bevorzugung <strong>deutscher
-      Emittenten</strong>: Vierzehn der sechzehn Bausteine stammen von <strong>Xtrackers</strong>, der
+      Emittenten</strong>: Alle 38 ETFs stammen von <strong>Xtrackers</strong>, der
       ETF-Marke der DWS Group mit Sitz in Frankfurt am Main; das Gold wird von der
       <strong>Boerse Stuttgart Commodities GmbH</strong> emittiert und in Deutschland verwahrt.</p>
     </div>
@@ -2572,9 +2643,9 @@ const REGIONS=(()=>{
           <p>Frankfurt am Main: Sitz der DWS Group (Xtrackers). Stuttgart: Sitz der Boerse Stuttgart Commodities GmbH, Emittentin des Goldes.</p>
         </div>
         <dl class="facts-2">
-          <div><dt>Xtrackers (DWS)</dt><dd>14 von 16 Bausteinen</dd></div>
+          <div><dt>Xtrackers (DWS)</dt><dd>38 von 39 Bausteinen</dd></div>
           <div><dt>Gold</dt><dd>Boerse Stuttgart Commodities</dd></div>
-          <div><dt>Einzige Ausnahme</dt><dd>SDAX von Amundi, Paris</dd></div>
+          <div><dt>Nachbildung</dt><dd>29 ETFs physisch, 9 per Swap</dd></div>
           <div><dt>Fondsdomizile</dt><dd>Luxemburg bzw. Irland</dd></div>
         </dl>
       </div>
@@ -2582,13 +2653,17 @@ const REGIONS=(()=>{
     <div class="grid">
       <div class="note-panel" role="note" aria-labelledby="tv-title">
         <h3 id="tv-title">Transparenz-Vermerk</h3>
-        <p><strong>Eine Ausnahme:</strong> Der SDAX-Baustein stammt von <strong>Amundi</strong> (Paris),
-        da derzeit kein deutscher Anbieter einen SDAX-ETF auflegt. Er bleibt mit 1&nbsp;% die kleinste
-        mögliche Position, bis eine deutsche Alternative existiert.</p>
-        <p><strong>Fondsdomizile:</strong> Die Xtrackers-ETFs sind&nbsp;— branchenüblich&nbsp;— als
-        UCITS-Sondervermögen in Luxemburg bzw. Irland aufgelegt. Verwaltung und Verantwortung liegen
-        bei der deutschen DWS; das Sondervermögen ist auch im Insolvenzfall des Anbieters geschützt
-        und unterliegt vollständig EU-Recht.</p>
+        <p><strong>Swap-ETFs:</strong> Neun Bausteine (Indien, Indonesien, Vietnam, Pakistan, Lateinamerika,
+        Golfstaaten, EMEA, Afrika, Frontier-Märkte) bilden ihren Index per Swap nach: Der Fonds hält einen
+        Korb anderer Aktien und tauscht dessen Wertentwicklung mit einer Bank gegen die des Index; dafür
+        trägt er ein begrenztes Gegenparteirisiko. Swap-ETFs stehen hier nur dort, wo Xtrackers keinen
+        physisch nachbildenden ETF für das Land oder die Region anbietet.</p>
+        <p><strong>Anteilsklassen und Domizile:</strong> Wo Xtrackers eine ausschüttende Anteilsklasse
+        anbietet, ist sie gewählt (Kürzel&nbsp;1D, 19&nbsp;ETFs); die übrigen 19&nbsp;ETFs gibt es von
+        Xtrackers nur thesaurierend (1C). Alle sind&nbsp;— branchenüblich&nbsp;— als UCITS-Sondervermögen in
+        Luxemburg bzw. Irland aufgelegt. Verwaltung und Verantwortung liegen bei der deutschen DWS; das
+        Sondervermögen ist auch im Insolvenzfall des Anbieters geschützt und unterliegt vollständig
+        EU-Recht.</p>
       </div>
     </div>
   </div>
@@ -2671,7 +2746,7 @@ const REGIONS=(()=>{
   <div class="wrap">
     <div class="grid sec-head tool-head">
       <h2 id="h-rechner">Sparsumme in Raten umrechnen</h2>
-      <p class="sec-body">Ihr Betrag, aufgeteilt auf die sechzehn Positionen: centgenau und auf ganze Euro gerundet, mit der Rickmerschen oder Ihrer eigenen Gewichtung.</p>
+      <p class="sec-body">Ihr Betrag, aufgeteilt auf die 39 Positionen: centgenau und auf ganze Euro gerundet, mit der Rickmerschen oder Ihrer eigenen Gewichtung.</p>
     </div>
     <div class="tool" id="tool" data-mode="orig">
       <div class="modes" role="radiogroup" aria-label="Welche Gewichtung soll verwendet werden?">
@@ -2683,7 +2758,7 @@ const REGIONS=(()=>{
       <p class="mode-lede orig-only">Sie möchten exakt die Gewichtung des Rickmerschen Portfolios&nbsp;— nur mit Ihrer
       eigenen Sparsumme? Betrag eintragen, fertig: Die Tabelle zeigt für jede Position die monatliche
       Rate, centgenau und auf ganze Euro gerundet.</p>
-      <p class="mode-lede own-only">Verteilen Sie die sechzehn Bausteine nach Ihrer eigenen Überzeugung: Gewichte je
+      <p class="mode-lede own-only">Verteilen Sie die 39 Bausteine nach Ihrer eigenen Überzeugung: Gewichte je
       Position eintragen (Summe&nbsp;100&nbsp;%), Sparsumme wählen&nbsp;— die Tabelle rechnet die monatlichen
       Raten centgenau und zusätzlich auf ganze Euro gerundet (Largest-Remainder-Verfahren, damit die
       Summe exakt aufgeht).</p>
@@ -2732,9 +2807,10 @@ const REGIONS=(()=>{
       <div>
         <h2>Datenstand</h2>
         <p>Ländergewichte: gerundete Näherungswerte auf Basis der Indexzusammensetzungen,
-        Stand Juni&nbsp;2026. Produktangaben (TER, Domizil, Ausschüttung) gemäß Anbieter- und
-        Portalangaben zum selben Stichtag&nbsp;— maßgeblich sind allein die offiziellen Verkaufsunterlagen
-        der Emittenten. Einzelwerte: Bestandslisten von Xtrackers (DWS) und Amundi, Stand Oktober&nbsp;2026.</p>
+        Stand Oktober bis Dezember&nbsp;2026. Produktangaben (TER, Domizil, Ausschüttung) gemäß Anbieter- und
+        Portalangaben, Stand Dezember&nbsp;2026&nbsp;— maßgeblich sind allein die offiziellen Verkaufsunterlagen
+        der Emittenten. Zahl der Werte: Indexgrößen und Fondsbestände laut Xtrackers (DWS) und den
+        Indexanbietern, gerundet, Stand Dezember&nbsp;2026.</p>
         <p>Statische Seite ohne Server, Cookies oder externe Dienste; Schriften, Bilder und Video liefert diese Website selbst aus.</p>
       </div>
       <div>
@@ -2753,7 +2829,7 @@ const REGIONS=(()=>{
       <svg class="wm-1" viewBox="0 0 1000 86" preserveAspectRatio="xMinYMid meet"><text x="-4" y="72" font-size="98.6" textLength="1004" lengthAdjust="spacingAndGlyphs">Das Rickmersche Portfolio</text></svg>
       <svg class="wm-2" viewBox="0 0 1000 234" preserveAspectRatio="xMinYMid meet"><text x="-5" y="101" font-size="137.9" textLength="1005" lengthAdjust="spacingAndGlyphs">Das Rickmersche</text><text x="-5" y="226" font-size="137.9">Portfolio</text></svg>
     </div>
-    <div class="foot-legal"><span>Private Portfolio-Dokumentation, Kassel</span><span>Stand der Daten: Juni 2026</span></div>
+    <div class="foot-legal"><span>Private Portfolio-Dokumentation, Kassel</span><span>Stand der Daten: Dezember 2026</span></div>
   </div>
 </footer>
 
@@ -2834,7 +2910,7 @@ const REGIONS=(()=>{
       tr.className="row"+(e.grp==="GOLD"?" gold":"");
       tr.innerHTML=
         `<td class="nm">${esc(e.name).replace(/ (\S+)$/," $1")}${e.de?"":' <span class="tag">Amundi · FR</span>'}</td>`+
-        `<td class="ctry">${esc(e.region).replace(/ ([—–])/g,"\u00a0$1")}</td>`+
+        `<td class="ctry">${esc(e.region).replace(/ ([—–])/g,"\u00a0$1")}${e.n?`<span class="cnt">rund ${e.n.toLocaleString("de-DE")} Werte</span>`:""}</td>`+
         `<td class="isin">${e.isin}</td>`+
         `<td class="share"><div class="sharecell"><span class="trk" aria-hidden="true"><span class="f" style="--w:${(e.rate/max*100).toFixed(1)}%;--i:${n++}"></span></span><span class="num">${e.rate} %</span></div></td>`;
       tb.appendChild(tr);
@@ -2970,7 +3046,7 @@ const mapApi=(function paintMap(){
 (function buildCharts(){
   const sum=g=>ETFS.filter(e=>e.grp===g).reduce((a,e)=>a+e.rate,0);
   const dm=sum("DM"),em=sum("EM"),gd=sum("GOLD");
-  const mat=[{v:dm,l:"Industrieländer",c:"s-dm"},{v:em,l:"Schwellenländer",c:"s-em"},{v:gd,l:"Gold (physisch)",c:"s-gd"}];
+  const mat=[{v:dm,l:"Industrieländer",c:"s-dm"},{v:em,l:"Schwellen- und Frontier-Märkte",c:"s-em"},{v:gd,l:"Gold (physisch)",c:"s-gd"}];
   document.getElementById("maturity").innerHTML=
     `<div class="mat-bar" aria-hidden="true">${mat.map(d=>`<span class="seg ${d.c}" style="width:calc(${d.v}% - 2px)"></span>`).join("")}</div>`+
     `<ul class="mat-legend">${mat.map(d=>`<li><span class="f ${d.c}"></span><b>${fmtPct(d.v,1)}</b><span>${d.l}</span></li>`).join("")}</ul>`;
