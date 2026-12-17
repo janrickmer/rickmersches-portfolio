@@ -889,7 +889,7 @@ footer :focus-visible{outline-color:var(--navy-ink)}
       <dl class="facts" data-rise style="--i:2">
         <div><dt>Positionen</dt><dd>14</dd></div>
         <div><dt>Enthaltene Einzelwerte</dt><dd><span class="qual">über</span> 5.800</dd></div>
-        <div><dt>Länder</dt><dd>59</dd></div>
+        <div><dt>Länder</dt><dd>58</dd></div>
         <div><dt>Industrieländer</dt><dd id="f-dm">80&nbsp;%</dd></div>
         <div><dt>Schwellenländer</dt><dd id="f-em">19&nbsp;%</dd></div>
         <div><dt>Frontier-Märkte</dt><dd id="f-fm">1&nbsp;%</dd></div>
@@ -921,6 +921,10 @@ footer :focus-visible{outline-color:var(--navy-ink)}
    (physisch nachbildende ETFs: Bestandslisten von Xtrackers; Swap-ETFs:
    Indexzusammensetzung laut Xtrackers; abgerufen am 15.12.2026;
    auf zwei Nachkommastellen gerundet, je ETF auf 100 normiert)
+   Ausnahme S&P Select Frontier: Länderverteilung laut Fondsportal (comdirect),
+   November 2026, ohne Island (seit der Indexanpassung im Herbst 2026 nicht mehr
+   enthalten); Pakistan ist dort nicht einzeln ausgewiesen und mit dem letzten
+   bekannten Gewicht fortgeführt, der Rest (unter 3 %) ist anteilig verteilt
    n = ungefähre Zahl der Werte je Position (Fondsbestand bzw. Indexgröße, gerundet)
    ════════════════════════════════════════════════════════════ */
 const ETFS=[
@@ -958,8 +962,8 @@ const ETFS=[
  {key:"malay", name:"Xtrackers MSCI Malaysia UCITS ETF 1C", short:"MSCI Malaysia", isin:"LU0514694370", rate:1, ter:0.50, grp:"EM", n:25,
   region:"Malaysia", de:true, countries:{my:100}},
  {key:"front", name:"Xtrackers S&P Select Frontier Swap UCITS ETF 1C", short:"S&P Select Frontier Swap", isin:"LU0328476410", rate:1, ter:0.95, grp:"FM", n:40,
-  region:"Vietnam, Argentinien, Rumänien, Oman (+ 7 weitere) — Frontier-Märkte", de:true,
-  countries:{vn:22.92,ar:22.31,ro:10.11,om:9.66,kz:9.24,ge:8.35,ma:7.92,pa:3.98,is:2.97,bh:1.43,pk:1.13}}
+  region:"Vietnam, Argentinien, Rumänien, Oman (+ 6 weitere) — Frontier-Märkte", de:true,
+  countries:{vn:23.74,ar:22.78,ro:13.33,om:9.6,ma:8.68,ge:7.36,kz:6.69,pa:2.84,bh:1.34,pk:1.13}}
 ];
 
 const NAMES={us:"USA",ca:"Kanada",jp:"Japan",gb:"Großbritannien",ch:"Schweiz",fr:"Frankreich",de:"Deutschland",
@@ -969,11 +973,11 @@ lu:"Luxemburg",pl:"Polen",gr:"Griechenland",hu:"Ungarn",cz:"Tschechien",tr:"Tür
 kr:"Südkorea",tw:"Taiwan",my:"Malaysia",id:"Indonesien",th:"Thailand",ph:"Philippinen",br:"Brasilien",mx:"Mexiko",
 cl:"Chile",pe:"Peru",co:"Kolumbien",sa:"Saudi-Arabien",ae:"Ver. Arab. Emirate",qa:"Katar",kw:"Kuwait",
 bh:"Bahrain",om:"Oman",za:"Südafrika",eg:"Ägypten",vn:"Vietnam",ar:"Argentinien",ro:"Rumänien",
-kz:"Kasachstan",ge:"Georgien",ma:"Marokko",pa:"Panama",is:"Island",pk:"Pakistan"};
+kz:"Kasachstan",ge:"Georgien",ma:"Marokko",pa:"Panama",pk:"Pakistan"};
 
 const GEO={
  "Nordamerika":["us","ca"],
- "Europa":["gb","ch","fr","de","nl","se","it","es","dk","fi","be","no","ie","at","pt","lu","pl","gr","hu","cz","tr","ro","is","ge"],
+ "Europa":["gb","ch","fr","de","nl","se","it","es","dk","fi","be","no","ie","at","pt","lu","pl","gr","hu","cz","tr","ro","ge"],
  "Asien-Pazifik":["jp","cn","in","kr","tw","my","id","th","ph","hk","sg","au","nz","vn","pk","kz"],
  "Naher Osten":["sa","ae","qa","kw","bh","om","il"],
  "Lateinamerika":["br","mx","cl","pe","co","ar","pa"],
@@ -1158,7 +1162,7 @@ const REGIONS=(()=>{
       <ul class="regions" id="regions" aria-label="Region auf der Karte hervorheben"></ul>
       <figure class="stage">
         <svg id="worldmap" viewBox="0 0 1010 666" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="map-title">
-<title id="map-title">Weltkarte der 59 Portfolio-Länder, eingefärbt nach Anteil an der Sparrate. Alle Werte stehen in der Länderliste unter der Karte.</title>
+<title id="map-title">Weltkarte der 58 Portfolio-Länder, eingefärbt nach Anteil an der Sparrate. Alle Werte stehen in der Länderliste unter der Karte.</title>
 <path
 		d="m 479.68275,331.6274 -0.077,0.025 -0.258,0.155 -0.147,0.054 -0.134,0.027 -0.105,-0.011 -0.058,-0.091 0.006,-0.139 -0.024,-0.124 -0.02,-0.067 0.038,-0.181 0.086,-0.097 0.119,-0.08 0.188,0.029 0.398,0.116 0.083,0.109 10e-4,0.072 -0.073,0.119 z"
 		aria-label="Andorra"
@@ -2451,11 +2455,14 @@ const REGIONS=(()=>{
       </figure>
     </div>
 
-    <div class="list-head"><h3>Länderanteile an der Sparrate</h3><span>59 Länder, absteigend sortiert</span></div>
+    <div class="list-head"><h3>Länderanteile an der Sparrate</h3><span>58 Länder, absteigend sortiert</span></div>
     <ol class="country-list" id="countrylist"></ol>
     <p class="method">Methodik: Ländergewichte der physisch nachbildenden ETFs laut ihren Bestandslisten,
-    bei den fünf Swap-ETFs laut der Zusammensetzung ihres Index, beides von Xtrackers veröffentlicht und am
-    15.&nbsp;Dezember&nbsp;2026 abgerufen. ETFs auf ein einzelnes Land wie DAX oder MSCI&nbsp;USA zählen ganz
+    bei den Swap-ETFs laut der Zusammensetzung ihres Index, beides von Xtrackers veröffentlicht und am
+    15.&nbsp;Dezember&nbsp;2026 abgerufen. Für den Frontier-ETF gilt die Länderverteilung laut Fondsportal vom
+    November&nbsp;2026: Island ist darin nach seiner Hochstufung zum Schwellenland nicht mehr enthalten;
+    Pakistan ist nicht einzeln ausgewiesen und mit seinem letzten bekannten Gewicht fortgeführt, ein Rest
+    von unter 3&nbsp;% dieses Index ist anteilig verteilt. ETFs auf ein einzelnes Land wie DAX oder MSCI&nbsp;USA zählen ganz
     zu diesem Land; Aktien mit Sitz außerhalb der Indexländer sind dem Land ihrer Börse bzw. ihres Geschäfts
     zugeordnet. Die Gewichte verschieben sich laufend mit den Marktkapitalisierungen; die Karte zeigt die
     Größenordnung, keine tagesaktuelle Messung. Ohne Goldposition summieren sich die Länderwerte auf 100&nbsp;%.</p>
@@ -2751,7 +2758,8 @@ const REGIONS=(()=>{
       <div>
         <h2>Datenstand</h2>
         <p>Ländergewichte und Einzelwerte: Bestandslisten und Indexzusammensetzungen von Xtrackers (DWS),
-        abgerufen am 15.&nbsp;Dezember&nbsp;2026. Produktangaben (TER, Risikoklasse, Ertragsverwendung) laut
+        abgerufen am 15.&nbsp;Dezember&nbsp;2026; Ländergewichte des Frontier-ETF laut Fondsportal, Stand
+        November&nbsp;2026. Produktangaben (TER, Risikoklasse, Ertragsverwendung) laut
         Produktseiten und Basisinformationsblättern von Xtrackers, Stand Dezember&nbsp;2026&nbsp;— maßgeblich
         sind allein die offiziellen Verkaufsunterlagen der Emittentin.</p>
         <p>Statische Seite ohne Server, Cookies oder externe Dienste; Schriften, Bilder und Video liefert diese Website selbst aus.</p>

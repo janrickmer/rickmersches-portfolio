@@ -909,8 +909,9 @@ footer :focus-visible{outline-color:var(--navy-ink)}
    · Africa Top 50: MSCI-Factsheet vom 30.11.2026
    · S&P Select Frontier: Portalangabe (comdirect), November 2026; im Ausland
      notierte oder eingetragene Unternehmen sind dem Land ihres Geschäfts
-     zugeordnet (USA → Argentinien, Großbritannien → Georgien), der nicht
-     zuordenbare Rest (unter 4 %) ist anteilig verteilt
+     zugeordnet (USA → Argentinien, Großbritannien → Georgien); Pakistan ist
+     dort nicht einzeln ausgewiesen und mit dem letzten bekannten Gewicht
+     fortgeführt, der nicht zuordenbare Rest (unter 3 %) ist anteilig verteilt
    n = ungefähre Zahl der Werte je Position (Indexbestandteile bzw.
        Fondspositionen laut Xtrackers und Indexanbietern, gerundet)
    ════════════════════════════════════════════════════════════ */
@@ -990,7 +991,7 @@ const ETFS=[
  {key:"africa", name:"Xtrackers MSCI Africa Top 50 Swap UCITS ETF 1C", short:"MSCI Africa Top 50 Swap (Acc)", isin:"LU0592217524", rate:1, grp:"EM", n:35,
   region:"Südafrika, Marokko, Ägypten, Kenia — Afrika", de:true, countries:{za:52.05,ma:20.92,eg:13.67,ke:13.36}},
  {key:"front", name:"Xtrackers S&P Select Frontier Swap UCITS ETF 1C", short:"S&P Select Frontier Swap (Acc)", isin:"LU0328476410", rate:1, grp:"EM", n:40,
-  region:"Vietnam, Argentinien, Rumänien, Oman (+ 5 weitere) — Frontier-Märkte", de:true, countries:{vn:23.74,ar:22.78,ro:13.33,om:9.6,ma:8.68,ge:7.36,kz:6.69,pa:2.84,bh:1.34}},
+  region:"Vietnam, Argentinien, Rumänien, Oman (+ 6 weitere) — Frontier-Märkte", de:true, countries:{vn:23.74,ar:22.78,ro:13.33,om:9.6,ma:8.68,ge:7.36,kz:6.69,pa:2.84,bh:1.34,pk:1.13}},
  {key:"gold",  name:"EUWAX Gold II", short:"EUWAX Gold II (ETC)", isin:"DE000EWG2LD7", rate:3, grp:"GOLD", n:0,
   region:"Kein Länderbezug — physisch hinterlegtes Gold, verwahrt in Deutschland", de:true, countries:null}
 ];
@@ -2492,7 +2493,7 @@ const REGIONS=(()=>{
     einzelnes Land wie DAX oder MSCI&nbsp;Japan zählen ganz zu diesem Land. Im Frontier-Index sind im Ausland
     notierte oder eingetragene Unternehmen dem Land ihres Geschäfts zugeordnet&nbsp;— die in London
     notierten georgischen Banken zu Georgien, MercadoLibre zu Argentinien; ein nicht zuordenbarer Rest von
-    unter 4&nbsp;% dieses Index ist anteilig verteilt. Die Gewichte innerhalb der Indizes verschieben sich
+    unter 3&nbsp;% dieses Index ist anteilig verteilt. Die Gewichte innerhalb der Indizes verschieben sich
     laufend mit den Marktkapitalisierungen; die Karte zeigt die Größenordnung, keine tagesaktuelle
     Messung. Gold (3&nbsp;%) ist keinem Land zugeordnet&nbsp;— die Länderwerte summieren sich daher auf 97&nbsp;%.</p>
   </div>
