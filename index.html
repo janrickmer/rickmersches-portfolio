@@ -687,6 +687,19 @@ p.sec-body{max-width:52ch}
 .wtable .sn{font-weight:500}
 .wtable .sn small{display:none;font-size:inherit;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
 .wtable .isin{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.copy{
+  position:relative;display:inline-grid;place-items:center;width:28px;height:28px;margin:-6px 0 -6px 4px;padding:0;vertical-align:middle;
+  color:var(--muted);background:none;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation;
+  transition:background-color var(--t-hover) ease,color var(--t-hover) ease,transform var(--t-press) var(--ease-out);
+}
+.copy::after{content:"";position:absolute;inset:-5px -8px} /* größere Tippfläche */
+.copy:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.copy:hover{background:var(--surface-2);color:var(--ink)}}
+.copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.copy .i-ok,.copy.done .i-copy{display:none}
+.copy.done .i-ok{display:block}
+.copy.done{color:var(--ok)}
+@media print{.copy{display:none}}
 .wtable .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .wtable td.eur0{font-weight:600}
 .wtable input{
@@ -743,7 +756,7 @@ p.sec-body{max-width:52ch}
   .wtable tbody tr td{background:none!important;padding-top:0;padding-bottom:0}
   .wtable tbody td.sn{grid-column:1/-1;padding-bottom:4px}
   .wtable tbody td.wcell{grid-column:2}
-  .wtable .sn small{display:inline;margin-left:6px}
+  .wtable .sn small{display:inline-block;white-space:nowrap}
   .wtable tfoot tr{row-gap:2px;padding:10px 0 8px}
   .wtable tfoot td{padding-top:2px;padding-bottom:2px}
   .wtable tfoot td:first-child{grid-column:1/-1}
@@ -2785,6 +2798,7 @@ const REGIONS=(()=>{
         <tfoot><tr><td>Summe</td><td class="isin"></td><td class="num" id="t-wsum">—</td><td class="num" id="t-csum">—</td><td class="num" id="t-esum">—</td></tr></tfoot>
       </table>
       <p class="hint" id="t-hint" aria-live="polite"></p>
+      <p class="sr-only" id="t-copied" role="status"></p>
     </div>
   </div>
 </section>
@@ -3071,11 +3085,14 @@ const mapApi=(function paintMap(){
   // gleiche Reihenfolge wie die Bausteine-Tabelle (gruppiert); Index i bleibt der ETFS-Index
   const order=GROUPS.flatMap(g=>ETFS.map((e,i)=>i).filter(i=>ETFS[i].grp===g.grp));
   const rows=[];
+  const copyBtn=e=>`<button type="button" class="copy" data-isin="${e.isin}" aria-label="ISIN von ${esc(e.short)} kopieren" title="ISIN kopieren">`+
+    `<svg class="i-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 3.3A1.3 1.3 0 0 0 9.2 2.5H4A1.5 1.5 0 0 0 2.5 4v5.2a1.3 1.3 0 0 0 .8 1.3"/></svg>`+
+    `<svg class="i-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.3 3.3L13 5"/></svg></button>`;
   ETFS.forEach((e,i)=>{
     const tr=document.createElement("tr");
     tr.innerHTML=
-      `<td class="sn">${esc(e.short)}<small>${e.isin}</small></td>`+
-      `<td class="isin">${e.isin}</td>`+
+      `<td class="sn">${esc(e.short)} <small>${e.isin}${copyBtn(e)}</small></td>`+
+      `<td class="isin">${e.isin}${copyBtn(e)}</td>`+
       `<td class="num wcell"><span class="w-txt">${e.rate} %</span></td>`+
       `<td class="num"></td><td class="num eur0"></td>`;
     const inp=document.createElement("input");
@@ -3086,6 +3103,27 @@ const mapApi=(function paintMap(){
     inputs.push(inp);centC.push(tr.children[3]);euroC.push(tr.children[4]);
   });
   order.forEach(i=>tb.appendChild(rows[i]));
+  // ISIN in die Zwischenablage; ohne Clipboard-Schnittstelle über ein kurz eingefügtes Textfeld
+  async function copyText(t,btn){
+    try{await navigator.clipboard.writeText(t);return true;}catch(_){}
+    const a=document.createElement("textarea");
+    a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.appendChild(a);a.select();
+    let ok=false;try{ok=document.execCommand("copy");}catch(_){}
+    a.remove();btn.focus({preventScroll:true});
+    return ok;
+  }
+  const copied=document.getElementById("t-copied");
+  tb.addEventListener("click",async ev=>{
+    const btn=ev.target.closest(".copy");
+    if(!btn) return;
+    const isin=btn.dataset.isin,ok=await copyText(isin,btn);
+    copied.textContent=ok?`ISIN ${isin} kopiert`:`Kopieren nicht möglich. ISIN: ${isin}`;
+    btn.title=ok?"Kopiert":"Kopieren nicht möglich";
+    btn.classList.toggle("done",ok);
+    clearTimeout(btn._t);
+    btn._t=setTimeout(()=>{btn.classList.remove("done");btn.title="ISIN kopieren";if(copied.textContent.includes(isin))copied.textContent="";},1800);
+  });
   const normBtn=document.getElementById("t-normalize");
   const mode=()=>tool.dataset.mode;
   let badWeights=0;
