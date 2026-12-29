@@ -16,7 +16,7 @@ das Gelesene mit dem Sparplan-Angebot ihres eigenen Brokers.
 ## Product Purpose
 
 Die Seite dokumentiert das Rickmersche Portfolio: einen global diversifizierten ETF-Sparplan aus
-39 Positionen (38 ETFs und ein Gold-ETC) mit bewusst gesteuerter Länder- und Regionenallokation, deutschen Anbietern und
+38 Positionen (37 ETFs und ein Gold-ETC) mit bewusst gesteuerter Länder- und Regionenallokation, deutschen Anbietern und
 physischem Gold, festgeschrieben als dauerhaftes Regelwerk. Erfolg heißt: Wer die Seite verlässt, hat
 **die Idee verstanden** (Regionen gezielt steuern statt einen einzelnen Welt-Index der
 Marktkapitalisierung zu überlassen; deutscher Anker bei den Emittenten; Gold ohne Länderbezug; kein
@@ -26,9 +26,9 @@ Sparsumme zu übertragen; er folgt dem Verstehen und ersetzt es nicht.
 ## Positioning
 
 Anders als ein einzelner Welt-ETF wird die Länderallokation nicht der Marktkapitalisierung überlassen:
-USA bewusst auf 30 % dosiert, die übrigen Industrieländer mit 45 % dagegengestellt, Schwellen- und
-Frontier-Märkte über einen breiten ETF, Regionalblöcke und Einzelländer abgebildet. Wo möglich, werden
-ausschüttende Anteilsklassen genutzt. Alle 38 ETFs stammen von Xtrackers (DWS, Frankfurt), das
+USA bewusst auf 30 % dosiert, die übrigen Industrieländer mit 48 % dagegengestellt, Schwellen- und
+Frontier-Märkte über einen breiten ETF ohne China, Regionalblöcke und Einzelländer abgebildet. Wo möglich, werden
+ausschüttende Anteilsklassen genutzt. Alle 37 ETFs stammen von Xtrackers (DWS, Frankfurt), das
 Gold (EUWAX Gold II) wird in Deutschland verwahrt. Keine Umschichtung, keine Ratenanpassung: nur die
 Märkte verschieben die Gewichte.
 
@@ -38,7 +38,7 @@ Märkte verschieben die Gewichte.
   GitHub Pages unter `rickmersches-portfolio.janrickmer.de`.
 - Ansprache der Besucher in der Sie-Form.
 - Typischer Ablauf: Leitgedanke lesen → sehen, wohin das Geld weltweit fließt (Karte, Länderliste,
-  Allokation) → die 39 Bausteine und ihre Begründung prüfen → Gold und Rebalancing-Regel
+  Allokation) → die 38 Bausteine und ihre Begründung prüfen → Gold und Rebalancing-Regel
   verstehen → im Rechner die eigene Sparsumme (oder eigene Gewichtung) in Raten je Position umrechnen
   und beim eigenen Broker anlegen.
 - Alte Sprungmarken `#tool1` (eigene Gewichtung) und `#tool2` (Original) sind im Umlauf und müssen
@@ -73,7 +73,7 @@ Märkte verschieben die Gewichte.
 
 ## Evidence on Hand
 
-- Datenmodell der 39 Positionen mit Sparraten, ISINs, Emittenten, ungefährer Zahl der Werte und
+- Datenmodell der 38 Positionen mit Sparraten, ISINs, Emittenten, ungefährer Zahl der Werte und
   genäherten Index-Ländergewichten (im Skript von `index.html`).
 - Weltkarten-SVG mit Ländergrenzen (in `index.html`).
 - Keine eigenen Fotos, keine Wertentwicklungsdaten, keine Testimonials, keine Presse. Renditen,

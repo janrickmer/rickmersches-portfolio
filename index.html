@@ -837,7 +837,7 @@ footer :focus-visible{outline-color:var(--navy-ink)}
     <details class="switch" id="switch">
       <summary class="mark">Das Rickmersche Portfolio<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
       <ul class="switch-menu" aria-label="Portfolio wählen">
-        <li><a href="./" aria-current="page"><b>Rickmersches Portfolio</b><span>Das Original: 39 Positionen mit Gold</span></a></li>
+        <li><a href="./" aria-current="page"><b>Rickmersches Portfolio</b><span>Das Original: 38 Positionen mit Gold</span></a></li>
         <li><a href="altersvorsorge.html"><b>Rickmersches Altersvorsorgedepot</b><span>Variante: 14 thesaurierende ETFs</span></a></li>
       </ul>
     </details>
@@ -864,14 +864,14 @@ footer :focus-visible{outline-color:var(--navy-ink)}
       deutschen Anbietern und physischem Gold&nbsp;— festgeschrieben als dauerhaftes Regelwerk.</p>
       <div class="act" data-rise style="--i:1">
         <a class="btn" href="#rechner">Sparsumme umrechnen</a>
-        <a class="textlink" href="#bausteine">Alle 39 Bausteine ansehen</a>
+        <a class="textlink" href="#bausteine">Alle 38 Bausteine ansehen</a>
       </div>
       <dl class="facts" data-rise style="--i:2">
-        <div><dt>Positionen</dt><dd>39</dd></div>
+        <div><dt>Positionen</dt><dd>38</dd></div>
         <div><dt>Enthaltene Einzelwerte</dt><dd><span class="qual">über</span> 5.000</dd></div>
         <div><dt>Länder</dt><dd>59</dd></div>
-        <div><dt>Industrieländer</dt><dd id="f-dm">75&nbsp;%</dd></div>
-        <div><dt>Schwellen- und Frontier-Märkte</dt><dd id="f-em">22&nbsp;%</dd></div>
+        <div><dt>Industrieländer</dt><dd id="f-dm">78&nbsp;%</dd></div>
+        <div><dt>Schwellen- und Frontier-Märkte</dt><dd id="f-em">19&nbsp;%</dd></div>
         <div><dt>Gold</dt><dd>3&nbsp;%</dd></div>
       </dl>
     </div>
@@ -902,8 +902,8 @@ footer :focus-visible{outline-color:var(--navy-ink)}
    Quellen der Ländergewichte:
    · World ex USA, Stoxx Europe 600, Europe Small Cap, Nordic, Pacific ex Japan:
      Länderverteilung laut Fondsportal (finanzfluss.de), Dezember 2026
-   · MSCI Emerging Markets: MSCI-Factsheet vom 30.11.2026 (fünf größte Länder),
-     übrige Länder anteilig nach Portalangabe
+   · EM ex China: wie in altersvorsorge.html (Bestandsliste von Xtrackers,
+     abgerufen am 15.12.2026)
    · EM Latin America, GCC Select, EM EMEA: wie in altersvorsorge.html
      (Indexzusammensetzung laut Xtrackers, abgerufen am 15.12.2026)
    · Africa Top 50: MSCI-Factsheet vom 30.11.2026
@@ -920,7 +920,7 @@ const ETFS=[
   region:"USA — große und mittlere Unternehmen", de:true, countries:{us:100}},
  {key:"r2000", name:"Xtrackers Russell 2000 UCITS ETF 1C", short:"Russell 2000 (Acc)", isin:"IE00BJZ2DD79", rate:2, grp:"DM", n:2000,
   region:"USA — Nebenwerte", de:true, countries:{us:100}},
- {key:"wexus", name:"Xtrackers MSCI World ex USA UCITS ETF 1D", short:"MSCI World ex USA (Dist)", isin:"IE000Z0FC0G5", rate:23, grp:"DM", n:740,
+ {key:"wexus", name:"Xtrackers MSCI World ex USA UCITS ETF 1D", short:"MSCI World ex USA (Dist)", isin:"IE000Z0FC0G5", rate:26, grp:"DM", n:740,
   region:"Japan, GB, Kanada, Schweiz, Deutschland (+ 17 weitere) — Industrieländer ohne USA", de:true, countries:{jp:20.79,gb:12.35,ca:12.28,ch:9.05,de:7.56,fr:7.49,au:5.74,nl:4.77,es:3.34,se:2.91,it:2.52,sg:1.55,hk:1.54,dk:1.5,il:0.92,be:0.79,fi:0.74,no:0.57,ie:0.53,at:0.31,pt:0.17,nz:0.16}},
  {key:"stoxx", name:"Xtrackers Stoxx Europe 600 UCITS ETF 1D", short:"Stoxx Europe 600 (Dist)", isin:"LU2581375156", rate:4, grp:"DM", n:600,
   region:"GB, Schweiz, Deutschland, Frankreich, Niederlande (+ 12 weitere) — Industrieländer Europa", de:true, countries:{gb:21.93,ch:15.19,de:13.03,fr:11.91,nl:8.54,es:5.47,se:5.21,it:4.81,dk:2.71,be:1.52,fi:1.42,no:1.29,pl:1,ie:0.96,at:0.6,pt:0.28,lu:0.07}},
@@ -956,12 +956,10 @@ const ETFS=[
   region:"Singapur", de:true, countries:{sg:100}},
  {key:"pacxj", name:"Xtrackers MSCI Pacific ex Japan UCITS ETF 1D", short:"MSCI Pacific ex Japan (Dist)", isin:"LU2755521270", rate:1, grp:"DM", n:105,
   region:"Australien, Singapur, Hongkong, Neuseeland — Pazifik ohne Japan", de:true, countries:{au:64.02,sg:16.59,hk:14.79,nz:1.73}},
- {key:"em", name:"Xtrackers MSCI Emerging Markets UCITS ETF 1D", short:"MSCI Emerging Markets (Dist)", isin:"IE000GWA2J58", rate:5, grp:"EM", n:1150,
-  region:"Taiwan, China, Südkorea, Indien, Brasilien (+ 19 weitere) — Schwellenländer weltweit", de:true, countries:{tw:27.2,cn:20.28,kr:18.14,in:13.87,br:4.09,za:2.83,sa:2.54,mx:1.92,ae:1.38,pl:1.33,th:1.04,my:1.02,gr:0.66,kw:0.62,qa:0.5,cl:0.45,id:0.43,tr:0.39,hu:0.37,ph:0.28,pe:0.27,co:0.2,cz:0.13,eg:0.05}},
- {key:"china", name:"Xtrackers MSCI China UCITS ETF 1D", short:"MSCI China (Dist)", isin:"LU2456436083", rate:1, grp:"EM", n:590,
+ {key:"emxc", name:"Xtrackers MSCI Emerging Markets ex China UCITS ETF 1C", short:"MSCI EM ex China (Acc)", isin:"IE00BM67HJ62", rate:2, grp:"EM", n:590,
+  region:"Taiwan, Südkorea, Indien (+ 20 weitere) — Schwellenländer ohne China", de:true, countries:{tw:32.23,kr:23.44,in:18.5,br:4.8,za:3.92,sa:3.25,mx:2.38,ae:2.17,pl:1.53,th:1.24,my:1.18,kw:0.78,gr:0.77,qa:0.69,cl:0.57,id:0.57,hu:0.44,tr:0.44,pe:0.33,ph:0.33,co:0.21,cz:0.15,eg:0.09}},
+ {key:"china", name:"Xtrackers MSCI China UCITS ETF 1D", short:"MSCI China (Dist)", isin:"LU2456436083", rate:2, grp:"EM", n:590,
   region:"China", de:true, countries:{cn:100}},
- {key:"taiwan", name:"Xtrackers MSCI Taiwan UCITS ETF 1D", short:"MSCI Taiwan (Dist)", isin:"LU2928641757", rate:1, grp:"EM", n:80,
-  region:"Taiwan", de:true, countries:{tw:100}},
  {key:"korea", name:"Xtrackers MSCI Korea UCITS ETF 1C", short:"MSCI Korea (Acc)", isin:"LU0292100046", rate:1, grp:"EM", n:75,
   region:"Südkorea", de:true, countries:{kr:100}},
  {key:"india", name:"Xtrackers MSCI India Swap UCITS ETF 1C", short:"MSCI India Swap (Acc)", isin:"LU0514695187", rate:1, grp:"EM", n:165,
@@ -1184,7 +1182,7 @@ const REGIONS=(()=>{
       <h2 id="h-karte">Wohin jeder Euro fließt</h2>
       <p class="sec-body prose">Jedes farbig markierte Land ist über mindestens einen Baustein des Sparplans im
       Portfolio vertreten. Der Prozentwert gibt an, welcher Anteil der monatlichen Sparrate&nbsp;— über alle
-      39 Positionen hinweg verrechnet&nbsp;— auf dieses Land entfällt. Da einzelne Länder in mehreren
+      38 Positionen hinweg verrechnet&nbsp;— auf dieses Land entfällt. Da einzelne Länder in mehreren
       ETFs enthalten sind (Japan etwa im Japan-ETF <em>und</em> im World&nbsp;ex&nbsp;USA), wurden die
       Index-Ländergewichte mit der jeweiligen Sparrate multipliziert und aufsummiert.</p>
     </div>
@@ -2519,14 +2517,14 @@ const REGIONS=(()=>{
 <section id="bausteine" aria-labelledby="h-bausteine">
   <div class="wrap">
     <div class="grid sec-head">
-      <h2 id="h-bausteine">39 Positionen, ein Regelwerk</h2>
-      <p class="sec-body prose">38 ETFs und ein Gold-ETC, jeden Monat in unverändertem Verhältnis bespart.
+      <h2 id="h-bausteine">38 Positionen, ein Regelwerk</h2>
+      <p class="sec-body prose">37 ETFs und ein Gold-ETC, jeden Monat in unverändertem Verhältnis bespart.
       Unter den abgedeckten Ländern steht, wie viele Werte jede Position ungefähr enthält; die Spalte rechts
       zeigt ihren Anteil an der monatlichen Sparrate.</p>
     </div>
     <div class="tablewrap">
       <table class="port" id="porttable">
-        <caption class="sr-only">Die 39 Positionen des Sparplans, gruppiert nach Industrieländern, Schwellen- und Frontier-Märkten und Gold</caption>
+        <caption class="sr-only">Die 38 Positionen des Sparplans, gruppiert nach Industrieländern, Schwellen- und Frontier-Märkten und Gold</caption>
         <colgroup><col class="c-name"><col class="c-reg"><col class="c-isin"><col class="c-share"></colgroup>
         <thead>
           <tr><th scope="col">Position</th><th scope="col">Abgedeckte Länder / Region, Zahl der Werte</th><th scope="col">ISIN</th><th scope="col" style="text-align:right">Anteil an der Sparrate</th></tr>
@@ -2539,9 +2537,9 @@ const REGIONS=(()=>{
     den neun Swap-ETFs sind es die Werte des Index, den der Fonds synthetisch nachbildet. Die Zahlen lassen
     sich nicht addieren, weil viele Aktien in mehreren ETFs stecken.</p>
     <p class="method">Einzelwerte: Ohne Doppelzählung enthält das Portfolio über 5.000 verschiedene Aktien.
-    So viele Werte führen allein die fünf breitesten physisch nachbildenden ETFs (MSCI&nbsp;USA,
-    Russell&nbsp;2000, MSCI&nbsp;World&nbsp;ex&nbsp;USA, MSCI&nbsp;Europe Small Cap und MSCI&nbsp;Emerging
-    Markets), deren Indizes nach Region und Unternehmensgröße getrennt sind und sich kaum überschneiden.
+    So viele Werte führen allein die sechs breitesten physisch nachbildenden ETFs (MSCI&nbsp;USA,
+    Russell&nbsp;2000, MSCI&nbsp;World&nbsp;ex&nbsp;USA, MSCI&nbsp;Europe Small Cap,
+    MSCI&nbsp;EM&nbsp;ex&nbsp;China und MSCI&nbsp;China), deren Indizes nach Region und Unternehmensgröße getrennt sind und sich kaum überschneiden.
     Die Zahl ist eine Untergrenze aus den Indexgrößen, keine Auszählung der Bestandslisten; weitere
     kleinere Unternehmen aus einzelnen Länder-ETFs und die Indexwerte der Swap-ETFs sind nicht mitgezählt.</p>
   </div>
@@ -2573,7 +2571,7 @@ const REGIONS=(()=>{
         <p>Ein einzelner Welt-ETF gewichtet stur nach Marktkapitalisierung&nbsp;— die USA stellen dort
         rund zwei Drittel, ohne dass der Anleger eingreifen kann. Hier ist jede Region ein eigener
         Regler: die USA bewusst auf <strong>30&nbsp;%</strong> dosiert, die übrigen Industrieländer
-        mit 45&nbsp;% dagegen gestellt, Schwellenländer bis auf Länderebene
+        mit 48&nbsp;% dagegen gestellt, Schwellenländer bis auf Länderebene
         (von China und Indien bis Vietnam und Pakistan) einzeln steuerbar.</p>
       </li>
       <li data-globe-on="b">
@@ -2581,7 +2579,7 @@ const REGIONS=(()=>{
         <p>USA und <em>World ex USA</em> ergeben zusammen den kompletten Industrieländer-Markt&nbsp;—
         nur eben in selbst gewählter Mischung; Nebenwerte-ETFs für die USA und Europa reichen bis zu den
         kleineren Unternehmen. Darüber liegt eine zweite Ebene aus Länder-ETFs, von Kanada bis Singapur.
-        Die Schwellenländer sind über einen breiten Schwellenländer-ETF und zwölf Einzelländer-ETFs
+        Die Schwellenländer sind über einen breiten Schwellenländer-ETF ohne China und elf Einzelländer-ETFs
         vertreten; Regionalblöcke für Lateinamerika, die Golfstaaten, EMEA, Afrika und die Frontier-Märkte
         reichen bis in Länder wie Rumänien, Marokko oder Kenia, sodass keine Weltgegend von der Entwicklung
         einer anderen verdeckt wird.</p>
@@ -2590,7 +2588,7 @@ const REGIONS=(()=>{
         <h3>Heimatmarkt mit eigenem Gewicht</h3>
         <p>DAX und MDAX bilden die großen und die mittelgroßen deutschen Unternehmen ab; kleinere Werte
         kommen über den europäischen Nebenwerte-ETF hinzu. Zusammen mit den Deutschland-Anteilen in
-        Stoxx&nbsp;600 und World&nbsp;ex&nbsp;USA entfallen rund <strong>4,5&nbsp;%</strong> der Sparrate
+        Stoxx&nbsp;600 und World&nbsp;ex&nbsp;USA entfallen rund <strong>4,7&nbsp;%</strong> der Sparrate
         auf den Heimatmarkt.</p>
       </li>
       <li data-globe-on="b">
@@ -2610,7 +2608,7 @@ const REGIONS=(()=>{
     <div class="grid sec-head">
       <h2 id="h-anker">Der deutsche Anker</h2>
       <p class="lead sec-body anchor-lead">Bewusste Grundsatzentscheidung dieses Portfolios ist die Bevorzugung <strong>deutscher
-      Emittenten</strong>: Alle 38 ETFs stammen von <strong>Xtrackers</strong>, der
+      Emittenten</strong>: Alle 37 ETFs stammen von <strong>Xtrackers</strong>, der
       ETF-Marke der DWS Group mit Sitz in Frankfurt am Main; das Gold wird von der
       <strong>Boerse Stuttgart Commodities GmbH</strong> emittiert und in Deutschland verwahrt.</p>
     </div>
@@ -2643,9 +2641,9 @@ const REGIONS=(()=>{
           <p>Frankfurt am Main: Sitz der DWS Group (Xtrackers). Stuttgart: Sitz der Boerse Stuttgart Commodities GmbH, Emittentin des Goldes.</p>
         </div>
         <dl class="facts-2">
-          <div><dt>Xtrackers (DWS)</dt><dd>38 von 39 Bausteinen</dd></div>
+          <div><dt>Xtrackers (DWS)</dt><dd>37 von 38 Bausteinen</dd></div>
           <div><dt>Gold</dt><dd>Boerse Stuttgart Commodities</dd></div>
-          <div><dt>Nachbildung</dt><dd>29 ETFs physisch, 9 per Swap</dd></div>
+          <div><dt>Nachbildung</dt><dd>28 ETFs physisch, 9 per Swap</dd></div>
           <div><dt>Fondsdomizile</dt><dd>Luxemburg bzw. Irland</dd></div>
         </dl>
       </div>
@@ -2659,7 +2657,7 @@ const REGIONS=(()=>{
         trägt er ein begrenztes Gegenparteirisiko. Swap-ETFs stehen hier nur dort, wo Xtrackers keinen
         physisch nachbildenden ETF für das Land oder die Region anbietet.</p>
         <p><strong>Anteilsklassen und Domizile:</strong> Wo Xtrackers eine ausschüttende Anteilsklasse
-        anbietet, ist sie gewählt (Kürzel&nbsp;1D, 19&nbsp;ETFs); die übrigen 19&nbsp;ETFs gibt es von
+        anbietet, ist sie gewählt (Kürzel&nbsp;1D, 17&nbsp;ETFs); die übrigen 20&nbsp;ETFs gibt es von
         Xtrackers nur thesaurierend (1C). Alle sind&nbsp;— branchenüblich&nbsp;— als UCITS-Sondervermögen in
         Luxemburg bzw. Irland aufgelegt. Verwaltung und Verantwortung liegen bei der deutschen DWS; das
         Sondervermögen ist auch im Insolvenzfall des Anbieters geschützt und unterliegt vollständig
@@ -2746,7 +2744,7 @@ const REGIONS=(()=>{
   <div class="wrap">
     <div class="grid sec-head tool-head">
       <h2 id="h-rechner">Sparsumme in Raten umrechnen</h2>
-      <p class="sec-body">Ihr Betrag, aufgeteilt auf die 39 Positionen: centgenau und auf ganze Euro gerundet, mit der Rickmerschen oder Ihrer eigenen Gewichtung.</p>
+      <p class="sec-body">Ihr Betrag, aufgeteilt auf die 38 Positionen: centgenau und auf ganze Euro gerundet, mit der Rickmerschen oder Ihrer eigenen Gewichtung.</p>
     </div>
     <div class="tool" id="tool" data-mode="orig">
       <div class="modes" role="radiogroup" aria-label="Welche Gewichtung soll verwendet werden?">
@@ -2758,7 +2756,7 @@ const REGIONS=(()=>{
       <p class="mode-lede orig-only">Sie möchten exakt die Gewichtung des Rickmerschen Portfolios&nbsp;— nur mit Ihrer
       eigenen Sparsumme? Betrag eintragen, fertig: Die Tabelle zeigt für jede Position die monatliche
       Rate, centgenau und auf ganze Euro gerundet.</p>
-      <p class="mode-lede own-only">Verteilen Sie die 39 Bausteine nach Ihrer eigenen Überzeugung: Gewichte je
+      <p class="mode-lede own-only">Verteilen Sie die 38 Bausteine nach Ihrer eigenen Überzeugung: Gewichte je
       Position eintragen (Summe&nbsp;100&nbsp;%), Sparsumme wählen&nbsp;— die Tabelle rechnet die monatlichen
       Raten centgenau und zusätzlich auf ganze Euro gerundet (Largest-Remainder-Verfahren, damit die
       Summe exakt aufgeht).</p>

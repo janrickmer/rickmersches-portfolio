@@ -857,7 +857,7 @@ footer :focus-visible{outline-color:var(--navy-ink)}
     <details class="switch" id="switch">
       <summary class="mark">Das Rickmersche Altersvorsorgedepot<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
       <ul class="switch-menu" aria-label="Portfolio wählen">
-        <li><a href="./"><b>Rickmersches Portfolio</b><span>Das Original: 39 Positionen mit Gold</span></a></li>
+        <li><a href="./"><b>Rickmersches Portfolio</b><span>Das Original: 38 Positionen mit Gold</span></a></li>
         <li><a href="altersvorsorge.html" aria-current="page"><b>Rickmersches Altersvorsorgedepot</b><span>Variante: 14 thesaurierende ETFs</span></a></li>
       </ul>
     </details>
@@ -952,7 +952,7 @@ const ETFS=[
  {key:"emea",  name:"Xtrackers MSCI EM Europe, Middle East & Africa ESG Swap UCITS ETF 1C", short:"EM EMEA Swap", isin:"LU0292109005", rate:3, ter:0.65, grp:"EM", n:40,
   region:"Südafrika, Saudi-Arabien, VAE (+ Polen, Griechenland u. a.) — Schwellenländer Europa / Naher Osten / Afrika", de:true,
   countries:{za:45.24,sa:19.51,ae:13.49,pl:10.12,gr:4.32,qa:3.91,eg:1.19,cz:1.18,hu:1.05}},
- {key:"emxc",  name:"Xtrackers MSCI Emerging Markets ex China UCITS ETF 1C", short:"EM ex China", isin:"IE00BM67HJ62", rate:3, ter:0.16, grp:"EM", n:650,
+ {key:"emxc",  name:"Xtrackers MSCI Emerging Markets ex China UCITS ETF 1C", short:"EM ex China", isin:"IE00BM67HJ62", rate:3, ter:0.16, grp:"EM", n:590,
   region:"Taiwan, Südkorea, Indien (+ 20 weitere) — Schwellenländer ohne China", de:true,
   countries:{tw:32.23,kr:23.44,in:18.5,br:4.8,za:3.92,sa:3.25,mx:2.38,ae:2.17,pl:1.53,th:1.24,my:1.18,kw:0.78,gr:0.77,qa:0.69,cl:0.57,id:0.57,hu:0.44,tr:0.44,pe:0.33,ph:0.33,co:0.21,cz:0.15,eg:0.09}},
  {key:"china", name:"Xtrackers MSCI China UCITS ETF 1C", short:"MSCI China", isin:"LU0514695690", rate:2, ter:0.65, grp:"EM", n:590,
@@ -2521,12 +2521,12 @@ const REGIONS=(()=>{
     <div class="grid">
       <div class="note-panel diff-panel" role="note" aria-labelledby="diff-title">
         <h3 id="diff-title">Was anders ist als im Original</h3>
-        <p>Das Original verteilt die Sparrate auf 38&nbsp;ETFs und einen Gold-ETC. Die Variante kommt mit
+        <p>Das Original verteilt die Sparrate auf 37&nbsp;ETFs und einen Gold-ETC. Die Variante kommt mit
         vierzehn ETFs und ohne Gold aus; dessen 3&nbsp;% sind auf die Aktien-ETFs verteilt. Sie verzichtet
         auf die meisten Einzelländer-ETFs und setzt stärker auf breite Bausteine:
-        MSCI&nbsp;World&nbsp;ex&nbsp;USA mit 36&nbsp;% statt 23&nbsp;%, dazu höhere Gewichte für Lateinamerika,
-        die Golfstaaten und EMEA. Die übrigen Schwellenländer deckt der EM&nbsp;ex&nbsp;China ab; im
-        Original übernimmt das der MSCI&nbsp;Emerging&nbsp;Markets.</p>
+        MSCI&nbsp;World&nbsp;ex&nbsp;USA mit 36&nbsp;% statt 26&nbsp;%, dazu höhere Gewichte für Lateinamerika,
+        die Golfstaaten und EMEA. Die übrigen Schwellenländer deckt auf
+        beiden Seiten der EM&nbsp;ex&nbsp;China ab, hier mit 3&nbsp;% statt 2&nbsp;%.</p>
         <p>Im Altersvorsorgedepot sind nur Fonds bis Risikoklasse&nbsp;5 zugelassen: Der Korea-ETF
         (Risikoklasse&nbsp;6) fehlt deshalb, Südkorea bleibt über den EM&nbsp;ex&nbsp;China enthalten. Wo das
         Original ausschüttende Anteilsklassen nutzt, steht hier die thesaurierende; einen MDAX-ETF gibt es
